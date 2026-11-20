@@ -1,0 +1,34 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: white;
+    background: linear-gradient(160deg, #0b0b2b, #2a1060);
+}
+nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 16px 32px;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 24px;
+    margin: 0;
+    padding: 0;
+}
+nav a {
+    color: white;
+    text-decoration: none;
+}
+nav a:hover {
+    color: #4da3ff;
+}
+main {
+    padding: 32px;
+}
+
+footer {
+    text-align: center;
+    padding: 16px;
+}
