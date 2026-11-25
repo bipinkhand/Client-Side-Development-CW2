@@ -112,6 +112,13 @@ footer {
     border: 1px solid var(--line);
     border-radius: 10px;
     transition: border-color 0.3s, box-shadow 0.3s;
+    position: relative;
+    overflow: hidden;
+    min-height: 380px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    color: #fff;
 }
 
 .step:hover {
@@ -196,6 +203,54 @@ footer {
     color: #ffffff;
     transform: translateY(-3px);
 }
+.step-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+.step-img img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+/* dark see-through layer so the text is readable */
+.step-img::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.5) 60%, rgba(0, 0, 0, 0.25) 100%);
+}
+
+.step:hover .step-img img {
+    transform: scale(1.1);
+}
+
+.step .num,
+.step h2,
+.step p {
+    position: relative;
+    z-index: 1;
+    color: #fff;
+}
+
+.step .num {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.step p {
+    color: #ddd;
+}
+
  .cards {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
