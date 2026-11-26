@@ -1,35 +1,44 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="veiwpoint" content="width=device-width, initial-scale=1.0">
-        <title> Prebuilt | EdaCore</title>
-        <link rel="icon" href="../images/favicon.png">
-        <link rel="stylesheet" href="../css/style.css">
-    </head>
-    <body>
-        <header>
-            <nav>
-                <a href="../index.html" class="logo">EdaCore</a>
-                <ul>
-                <li><a href="../index.html">Home</a></li>
-                <li><a href="prebuilt.html">Prebuilt</a></li>
-                <li><a href="workstation.html">Workstation</a></li>
-                <li><a href="trending.html">Trending</a></li>
-                <li><a href="how-it-works.html">How it Works</a></li>
-                <li><a href="contact.html">Contact</a></li>
-                <li><a href="login.html">Login</a></li>
-                <li><a href="cart.html">Cart</a></li>
-                </ul>
-            </nav>
-        </header>
-        <main>
-            <h1>Prebuilt</h1>
-            <p>Our Top Picks.</p>
-        </main>
-        <footer>
-            <p>&copy; 2026 EdaCore</p>
-        </footer>
-        <script src="../js/script.js"></script>
-    </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pre-Built | EdaCore Tech</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<header class="nav">
+  <a href="index.html" class="logo"><span>Eda</span> Core</a>
+  <nav id="menu">
+    <a href="configurator.html">Builder</a>
+    <a href="recommended.html">Recommended</a>
+    <a href="trending.html">Trending</a>
+    <a href="howitworks.html">How it works</a>
+    <a href="contact.html">Contact Us</a>
+  </nav>
+  <div class="nav-right">
+    <a class="cart" href="cart.html" aria-label="Cart">🛒 <span id="cartCount">0</span></a>
+    <a class="btn btn-outline small" id="loginBtn" href="login.html">Log In</a>
+    <button class="burger" id="burger" aria-label="Menu">☰</button>
+  </div>
+</header>
+<footer>
+  <div>
+    <a href="index.html" class="logo light"><span>Eda</span> Core</a>
+    <p>Precision-engineered hardware for creators, professionals and competitive gamers. Assembled, stress-tested and dispatched in 5 working days.</p>
+  </div>
+  <div><small>SHOP</small><a href="prebuilt.html">Pre-Built PCs</a><a href="configurator.html">Build it yourself</a><a href="cart.html">Cart</a><a href="login.html">My account</a></div>
+  <div><small>COMPANY</small><a href="how-it-works.html">How it works</a><a href="contact.html">Contact</a></div>
+  <div><small>STATUS</small><p><i class="dot"></i> Workshop online — orders dispatching</p></div>
+  <p class="copy">© 2026 EDACORE TECH LTD. <span>SAMPLE CATALOGUE · PRICES IN GBP INC. VAT</span></p>
+</footer>
+
+<script src="cart.js"></script>
+<script src="auth.js"></script>
+<script src="data.js"></script>
+<script src="prebuilt.js"></script>
+</body>
 </html>

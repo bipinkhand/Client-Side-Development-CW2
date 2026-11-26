@@ -4,36 +4,120 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login | EdaCore</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
     <link rel="icon" href="../images/favicon.png">
     <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
-    <header>
-        <nav>
-            <a href="../index.html" class="logo">EdaCore</a>
-            <ul>
-                <li><a href="../index.html">Home</a></li>
-                <li><a href="prebuilt.html">Prebuilt</a></li>
-                <li><a href="workstation.html">Workstation</a></li>
-                <li><a href="trending.html">Trending</a></li>
-                <li><a href="how-it-works.html">How it Works</a></li>
-                <li><a href="contact.html">Contact</a></li>
-                <li><a href="login.html">Login</a></li>
-                <li><a href="cart.html">Cart</a></li>
-            </ul>
-        </nav>
-    </header>
+
+<header class="nav">
+  <a href="index.html" class="logo"><span>Eda</span> Core</a>
+  <nav id="menu">
+    <a href="workstation.html">Workstation</a>
+    <a href="recommended.html">Recommended</a>
+    <a href="trending.html">Trending</a>
+    <a href="howitworks.html">How it works</a>
+    <a href="contact.html">Contact Us</a>
+  </nav>
+  <div class="nav-right">
+    <a class="cart" href="cart.html" aria-label="Cart">🛒 <span id="cartCount">0</span></a>
+    <a class="btn btn-outline small" id="loginBtn" href="login.html">Log In</a>
+    <button class="burger" id="burger" aria-label="Menu">☰</button>
+  </div>
+</header>
 
     <main>
-       <h1> Login</h1>
-       <p>Sign in to your account.</p> 
-    </main>
+       <section id="login">
+    <div class="auth-card">
 
+        <!-- SIGN IN -->
+        <form id="signin-form" class="auth-form" novalidate>
+            <p class="auth-sub">Please enter your details</p>
+            <h1>Welcome back</h1>
+
+            <div class="field">
+                <label for="signin-email">Email address</label>
+                <input type="email" id="signin-email" placeholder="Email address" autocomplete="email" aria-describedby="signin-email-error">
+                <p class="error" id="signin-email-error"></p>
+            </div>
+            <div class="field">
+                <label for="signin-password">Password</label>
+                <input type="password" id="signin-password" placeholder="Password" autocomplete="current-password" aria-describedby="signin-password-error">
+                <p class="error" id="signin-password-error"></p>
+            </div>
+
+            <div class="auth-row">
+                <label class="remember"><input type="checkbox" id="remember"> Remember me for 30 days</label>
+                <button type="button" id="link-forgot" class="auth-link">Forgot password?</button>
+            </div>
+
+            <button type="submit" class="auth-btn">Sign in</button>
+            <button type="button" id="google-btn" class="google-btn">Sign in with Google</button>
+            <p class="message" id="signin-message" aria-live="polite"></p>
+
+            <p class="auth-switch">Don't have an account? <button type="button" id="link-signup" class="auth-link">Sign up</button></p>
+            <p class="demo-note">Demo only: no real account is created or saved.</p>
+        </form>
+
+        <!-- CREATE ACCOUNT -->
+        <form id="signup-form" class="auth-form hidden" novalidate>
+            <p class="auth-sub">Join EdaCore today</p>
+            <h1>Create your account</h1>
+
+            <div class="field">
+                <label for="signup-name">Full name</label>
+                <input type="text" id="signup-name" placeholder="Full name" autocomplete="name" aria-describedby="signup-name-error">
+                <p class="error" id="signup-name-error"></p>
+            </div>
+            <div class="field">
+                <label for="signup-email">Email address</label>
+                <input type="email" id="signup-email" placeholder="Email address" autocomplete="email" aria-describedby="signup-email-error">
+                <p class="error" id="signup-email-error"></p>
+            </div>
+            <div class="field">
+                <label for="signup-password">Password</label>
+                <input type="password" id="signup-password" placeholder="Password" autocomplete="new-password" aria-describedby="signup-password-error">
+                <p class="error" id="signup-password-error"></p>
+            </div>
+            <div class="field">
+                <label for="signup-confirm">Confirm password</label>
+                <input type="password" id="signup-confirm" placeholder="Confirm password" autocomplete="new-password" aria-describedby="signup-confirm-error">
+                <p class="error" id="signup-confirm-error"></p>
+            </div>
+
+            <button type="submit" class="auth-btn">Create account</button>
+            <p class="message" id="signup-message" aria-live="polite"></p>
+
+            <p class="auth-switch">Already have an account? <button type="button" id="link-signin" class="auth-link">Sign in</button></p>
+        </form>
+
+        <!-- FORGOT PASSWORD -->
+        <form id="forgot-form" class="auth-form hidden" novalidate>
+            <p class="auth-sub">No problem, it happens</p>
+            <h1>Reset your password</h1>
+
+            <div class="field">
+                <label for="forgot-email">Email address</label>
+                <input type="email" id="forgot-email" placeholder="Email address" autocomplete="email" aria-describedby="forgot-email-error">
+                <p class="error" id="forgot-email-error"></p>
+            </div>
+
+            <button type="submit" class="auth-btn">Send reset link</button>
+            <p class="message" id="forgot-message" aria-live="polite"></p>
+
+            <p class="auth-switch"><button type="button" id="link-back" class="auth-link">Back to sign in</button></p>
+        </form>
+
+    </div>
+</section>
+    </main>
     <footer>
         <p>&copy; 2026 EdaCore</p>
     </footer>
-
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="../js/script.js"></script>
+    <script src="../js/login.js"></script>
 </body>
 </html>

@@ -1,29 +1,50 @@
-// 1. Find the things on the page
-var buttons = document.querySelectorAll(".view-btn");
-var modal = document.getElementById("modal");
-var closeButton = document.getElementById("modal-close");
+var bars = document.querySelectorAll(".bar-fill");
 
-// 2. A function that opens the pop-up
-function openModal(event) {
-    var card = event.target.parentElement;
-
-    document.getElementById("modal-img").src = card.querySelector("img").src;
-    document.getElementById("modal-img").alt = card.querySelector("img").alt;
-    document.getElementById("modal-title").textContent = card.querySelector("h2").textContent;
-    document.getElementById("modal-price").textContent = card.querySelector(".price").textContent;
-    document.getElementById("modal-specs").innerHTML = card.querySelector(".full-specs").innerHTML;
-
-    modal.style.display = "block";
+function fillBars() {
+    for (var i = 0; i < bars.length; i++) {
+        var percent = bars[i].getAttribute("data-percent");
+        bars[i].style.width = percent + "%";
+    }
 }
 
-// 3. A function that closes the pop-up
+setTimeout(fillBars, 300);
+
+// ===== "View full specs" pop-up =====
+var modal = document.getElementById("modal");
+var modalImg = document.getElementById("modal-img");
+var modalTitle = document.getElementById("modal-title");
+var modalPrice = document.getElementById("modal-price");
+var modalSpecs = document.getElementById("modal-specs");
+var viewButtons = document.querySelectorAll(".view-btn");
+
+// fill the pop-up with the details of the card that was clicked
+function openModal(card) {
+    var img = card.querySelector(".card-img img");
+    modalImg.src = img.src;
+    modalImg.alt = img.alt;
+    modalTitle.textContent = card.querySelector("h2").textContent;
+    modalPrice.textContent = card.querySelector(".price").textContent;
+    modalSpecs.innerHTML = card.querySelector(".full-specs").innerHTML;
+    modal.style.display = "block";
+    document.body.style.overflow = "hidden";   // stop the page scrolling behind
+}
+
 function closeModal() {
     modal.style.display = "none";
+    document.body.style.overflow = "";
 }
 
-// 4. Connect the buttons to the functions
-for (var i = 0; i < buttons.length; i++) {
-    buttons[i].addEventListener("click", openModal);
+for (var j = 0; j < viewButtons.length; j++) {
+    viewButtons[j].addEventListener("click", function () {
+        openModal(this.closest(".card"));
+    });
 }
 
-closeButton.addEventListener("click", closeModal);
+// close with the X, by clicking the dark area outside, or with the Esc key
+document.getElementById("modal-close").addEventListener("click", closeModal);
+modal.addEventListener("click", function (e) {
+    if (e.target === modal) closeModal();
+});
+document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeModal();
+});

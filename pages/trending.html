@@ -4,167 +4,271 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Trending | EdaCore</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
     <link rel="icon" href="../images/favicon.png">
     <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
-    <header>
-        <nav>
-            <a href="../index.html" class="logo">EdaCore</a>
-            <ul>
-                <li><a href="../index.html">Home</a></li>
-                <li><a href="prebuilt.html">Prebuilt</a></li>
-                <li><a href="workstation.html">Workstation</a></li>
-                <li><a href="trending.html">Trending</a></li>
-                <li><a href="how-it-works.html">How it Works</a></li>
-                <li><a href="contact.html">Contact</a></li>
-                <li><a href="login.html">Login</a></li>
-                <li><a href="cart.html">Cart</a></li>
-            </ul>
-        </nav>
-    </header>
+
+<header class="nav">
+  <a href="index.html" class="logo"><span>Eda</span> Core</a>
+  <nav id="menu">
+    <a href="workstation.html">Workstation</a>
+    <a href="recommended.html">Recommended</a>
+    <a href="trending.html">Trending</a>
+    <a href="howitworks.html">How it works</a>
+    <a href="contact.html">Contact Us</a>
+  </nav>
+  <div class="nav-right">
+    <a class="cart" href="cart.html" aria-label="Cart">🛒 <span id="cartCount">0</span></a>
+    <a class="btn btn-outline small" id="loginBtn" href="login.html">Log In</a>
+    <button class="burger" id="burger" aria-label="Menu">☰</button>
+  </div>
+</header>
 
     <main>
-        <section class="section" id="trending">
-            <p class="label">TRENDING THIS WEEK</p>
-            <h1>The builds everyone wants.</h1>
-            <p class="intro">Fresh from our workshop, these four PCs are flying out of the door. Pick one as it is, or use it as a starting point and make it your own.</p>
-          <div class="facts">
-             <div class="fact"><strong>5 days</strong><span>average build time</span></div>
-             <div class="fact"><strong>48 hrs</strong><span>stress testing</span></div>
-             <div class="fact"><strong>2 years</strong><span>warranty included</span></div>
-          </div>
-            <div class="cards">
+        <div class="trending-layout">
 
-                <div class="card">
-                    <span class="badge">#1 This week</span>
-                    <div class="card-img">
-                        <img src="../images/PCrank1.png" alt="White gaming PC with a glass side panel and rainbow fans">
-                    </div>
-                    <h2>EdaCore Frost</h2>
-                    <p class="price">£2,299</p>
-                    <div class="spec"><span>CPU</span><span>Ryzen 7</span></div>
-                    <div class="spec"><span>GPU</span><span>RTX 5070</span></div>
-                    <div class="spec"><span>RAM</span><span>32GB</span></div>
-                    <div class="spec"><span>Storage</span><span>2TB</span></div>
-                    <ul class="full-specs">
-                      <li><span>Processor</span><span>AMD Ryzen 7 7700X</span></li>
-                      <li><span>Graphics</span><span>NVIDIA RTX 5070 12GB GDDR7 VRAM</span></li>
-                      <li><span>Memory</span><span>32GB DDR5 6000MHz</span></li>
-                      <li><span>Storage</span><span>2TB NVMe SSD</span></li>
-                      <li><span>Motherboard</span><span> Gigabyte B650 ATX</span></li>
-                      <li><span>Case</span><span>White tempered-glass mid-tower</span></li>
-                      <li><span>Cooling</span><span>Thermalright Phantom Spirit 120 SE</span></li>
-                     <li><span>Power</span><span>750W 80+ Gold ATX</span></li>
-                     <li><span>OS</span><span>Windows 11 Home or Pro</span></li>
-                     <li><span>Warranty</span><span>2 years</span></li>
-                    </ul>
-                    <button class="view-btn">View full specs</button>
-                    <button class="add-btn" data-name="EdaCore Frost" data-price="2299">Add to cart</button>
+            <!-- LEFT COLUMN: heading, facts, then popular parts -->
+            <div class="left-col">
+
+                <!-- HEADING: same layout as the How it works page -->
+                <div class="trending-head">
+                    <p class="label">02 / TRENDING THIS WEEK</p>
+                    <h1>The builds everyone wants.</h1>
+                    <p class="intro">Fresh from our workshop, these four PCs are flying out of the door. Pick one as it is, or use it as a starting point and make it your own.</p>
                 </div>
 
-                <div class="card">
-                    <span class="badge">#2 This week</span>
-                    <div class="card-img">
-                        <img src="../images/PCrank2.png" alt="Black gaming PC with purple and blue lighting">
-                    </div>
-                    <h2>EdaCore Nebula</h2>
-                    <p class="price">£1,899</p>
-                    <div class="spec"><span>CPU</span><span>Core i7</span></div>
-                    <div class="spec"><span>GPU</span><span>RTX 4080 super</span></div>
-                    <div class="spec"><span>RAM</span><span>16GB</span></div>
-                    <div class="spec"><span>Storage</span><span>1TB</span></div>
-                    <ul class="full-specs">
-                     <li><span>Processor</span><span>Intel Core i7-13700k</span></li>
-                      <li><span>Graphics</span><span>NVIDIA RTX 4080 Super 16GB GDDR6X VRAM </span></li>
-                      <li><span>Memory</span><span>32GB DDR5 5600MHz</span></li>
-                      <li><span>Storage</span><span>2TB NVMe SSD</span></li>
-                      <li><span>Motherboard</span><span>Intel Z790</span></li>
-                      <li><span>Case</span><span>Black tempered-glass mid-tower</span></li>
-                      <li><span>Cooling</span><span>Thermalright Phantom Spirit 120 SE </span></li>
-                     <li><span>Power</span><span>850W 80+ Gold ATX</span></li>
-                     <li><span>OS</span><span>Windows 11 Home or Pro</span></li>
-                     <li><span>Warranty</span><span>2 years</span></li>
-                    </ul>
-                    <button class="view-btn">View full specs</button>
-                    <button class="add-btn" data-name="EdaCore Nebula" data-price="1899">Add to cart</button>
+                <!-- FACTS: full width, above popular parts and the PCs -->
+                <div class="facts">
+                    <div class="fact"><strong>5 days</strong><span>average build time</span></div>
+                    <div class="fact"><strong>48 hrs</strong><span>stress testing</span></div>
+                    <div class="fact"><strong>2 years</strong><span>warranty included</span></div>
                 </div>
 
-                <div class="card">
-                    <span class="badge">#3 This week</span>
-                    <div class="card-img">
-                        <img src="../images/PCrank3.png" alt="Black gaming PC with bright blue fans">
-                    </div>
-                    <h2>EdaCore Azure</h2>
-                    <p class="price">£2,599</p>
-                    <div class="spec"><span>CPU</span><span>Ryzen 7</span></div>
-                    <div class="spec"><span>GPU</span><span>RTX 5080</span></div>
-                    <div class="spec"><span>RAM</span><span>32GB</span></div>
-                    <div class="spec"><span>Storage</span><span>2TB</span></div>
-                    <ul class="full-specs">
-                     <li><span>Processor</span><span>AMD Ryzen 7 9800X3D</span></li>
-                      <li><span>Graphics</span><span>NVIDIA RTX 5080  16GB GDDR7 VRAM</span></li>
-                      <li><span>Memory</span><span>32GB DDR5 6000MHz</span></li>
-                      <li><span>Storage</span><span>2TB M.2 NVMe SSD</span></li>
-                      <li><span>Motherboard</span><span>Gigabyte B650</span></li>
-                      <li><span>Case</span><span>Dual-chamber glass case, side radiator support</span></li>
-                      <li><span>Cooling</span><span>Thermalright Peerless Assassin 120 SE</span></li>
-                     <li><span>Power</span><span>1000W 80+ Gold ATK</span></li>
-                     <li><span>OS</span><span>Windows 11 Home or Pro</span></li>
-                     <li><span>Warranty</span><span>2 years</span></li>
-                    </ul>
-                    <button class="view-btn">View full specs</button>
-                    <button class="add-btn" data-name="EdaCore Azure" data-price="2599">Add to cart</button>
-                </div>
+                <section class="section" id="popular">
+                    <p class="label">POPULAR PARTS</p>
+                    <h2>What people are adding to their builds</h2>
+                    <p class="intro">The parts our customers pick most, based on this month's orders (demo data).</p>
 
-                <div class="card">
-                    <span class="badge">#4 This week</span>
-                    <div class="card-img">
-                        <img src="../images/PCrank4.png" alt="Black compact gaming PC with cyan fans">
+                    <div class="parts">
+
+                        <div class="part-card">
+                            <h3>Graphics cards</h3>
+                            <div class="part">
+                                <div class="part-top"><span>RTX 5070</span><span>38%</span></div>
+                                <div class="bar" aria-hidden="true"><div class="bar-fill" data-percent="38"></div></div>
+                            </div>
+                            <div class="part">
+                                <div class="part-top"><span>RTX 5080</span><span>27%</span></div>
+                                <div class="bar" aria-hidden="true"><div class="bar-fill" data-percent="27"></div></div>
+                            </div>
+                            <div class="part">
+                                <div class="part-top"><span>RX 9070 XT</span><span>21%</span></div>
+                                <div class="bar" aria-hidden="true"><div class="bar-fill" data-percent="21"></div></div>
+                            </div>
+                        </div>
+
+                        <div class="part-card">
+                            <h3>Processors</h3>
+                            <div class="part">
+                                <div class="part-top"><span>Ryzen 7 9800X3D</span><span>41%</span></div>
+                                <div class="bar" aria-hidden="true"><div class="bar-fill" data-percent="41"></div></div>
+                            </div>
+                            <div class="part">
+                                <div class="part-top"><span>Ryzen 5 9600X</span><span>27%</span></div>
+                                <div class="bar" aria-hidden="true"><div class="bar-fill" data-percent="27"></div></div>
+                            </div>
+                            <div class="part">
+                                <div class="part-top"><span>Core i7-14700K</span><span>18%</span></div>
+                                <div class="bar" aria-hidden="true"><div class="bar-fill" data-percent="18"></div></div>
+                            </div>
+                        </div>
+
+                        <div class="part-card">
+                            <h3>Memory</h3>
+                            <div class="part">
+                                <div class="part-top"><span>32GB DDR5</span><span>52%</span></div>
+                                <div class="bar" aria-hidden="true"><div class="bar-fill" data-percent="52"></div></div>
+                            </div>
+                            <div class="part">
+                                <div class="part-top"><span>16GB DDR5</span><span>31%</span></div>
+                                <div class="bar" aria-hidden="true"><div class="bar-fill" data-percent="31"></div></div>
+                            </div>
+                            <div class="part">
+                                <div class="part-top"><span>64GB DDR5</span><span>12%</span></div>
+                                <div class="bar" aria-hidden="true"><div class="bar-fill" data-percent="12"></div></div>
+                            </div>
+                        </div>
+
+                        <div class="part-card">
+                            <h3>Storage</h3>
+                            <div class="part">
+                                <div class="part-top"><span>2TB NVMe SSD</span><span>46%</span></div>
+                                <div class="bar" aria-hidden="true"><div class="bar-fill" data-percent="46"></div></div>
+                            </div>
+                            <div class="part">
+                                <div class="part-top"><span>1TB NVMe SSD</span><span>38%</span></div>
+                                <div class="bar" aria-hidden="true"><div class="bar-fill" data-percent="38"></div></div>
+                            </div>
+                            <div class="part">
+                                <div class="part-top"><span>4TB NVMe SSD</span><span>9%</span></div>
+                                <div class="bar" aria-hidden="true"><div class="bar-fill" data-percent="9"></div></div>
+                            </div>
+                        </div>
+
                     </div>
-                    <h2>EdaCore Shadow</h2>
-                    <p class="price">£1,199</p>
-                    <div class="spec"><span>CPU</span><span>Ryzen 7</span></div>
-                    <div class="spec"><span>GPU</span><span>RX 9070</span></div>
-                    <div class="spec"><span>RAM</span><span>16GB</span></div>
-                    <div class="spec"><span>Storage</span><span>1TB</span></div>
-                    <ul class="full-specs">
-                     <li><span>Processor</span><span>AMD Ryzen 7 9700X</span></li>
-                     <li><span>Graphics</span><span>Radeon RX 9070  16GB GDDR6 VRAM</span></li>
-                     <li><span>Memory</span><span>32GB (2*16GB) DDR5 5000MHz</span></li>
-                     <li><span>Storage</span><span>1TB NVMe SSD</span></li>
-                     <li><span>Motherboard</span><span>ASRock B650M</span></li>
-                     <li><span>Case</span><span>Compact gaming tower with RGB front</span></li>
-                      <li><span>Cooling</span><span>Thermalright Peerless Assassin 120 SE</span></li>
-                     <li><span>Power</span><span>750W 80+ Gold ATK</span></li>
-                     <li><span>OS</span><span>Windows 11 Home or Pro</span></li>
-                     <li><span>Warranty</span><span>2 years</span></li>
-                    </ul>
-                    <button class="view-btn">View full specs</button>
-                    <button class="add-btn" data-name="EdaCore Shadow" data-price="1199">Add to cart</button>
-                </div>
+                </section>
 
             </div>
-        </section>
+
+            <!-- RIGHT COLUMN: the four PCs (2 x 2) -->
+            <section id="trending">
+                <div class="cards">
+
+                    <div class="card">
+                        <span class="badge">#1 This week</span>
+                        <div class="card-img">
+                            <img src="../images/PCrank1.png" alt="White gaming PC with a glass side panel and rainbow fans">
+                        </div>
+                        <h2>EdaCore Frost</h2>
+                        <p class="price">£2,299</p>
+                        <div class="spec"><span>CPU</span><span>Ryzen 7</span></div>
+                        <div class="spec"><span>GPU</span><span>RTX 5070</span></div>
+                        <div class="spec"><span>RAM</span><span>32GB</span></div>
+                        <div class="spec"><span>Storage</span><span>2TB</span></div>
+                        <ul class="full-specs">
+                            <li><span>Processor</span><span>AMD Ryzen 7 7700X</span></li>
+                            <li><span>Graphics</span><span>NVIDIA RTX 5070 12GB GDDR7 VRAM</span></li>
+                            <li><span>Memory</span><span>32GB DDR5 6000MHz</span></li>
+                            <li><span>Storage</span><span>2TB NVMe SSD</span></li>
+                            <li><span>Motherboard</span><span>Gigabyte B650 ATX</span></li>
+                            <li><span>Case</span><span>White tempered-glass mid-tower</span></li>
+                            <li><span>Cooling</span><span>Thermalright Phantom Spirit 120 SE</span></li>
+                            <li><span>Power</span><span>750W 80+ Gold ATX</span></li>
+                            <li><span>OS</span><span>Windows 11 Home or Pro</span></li>
+                            <li><span>Warranty</span><span>2 years</span></li>
+                        </ul>
+                        <button class="view-btn">View full specs</button>
+                        <button class="add-btn" data-name="EdaCore Frost" data-price="2299">Add to cart</button>
+                    </div>
+
+                    <div class="card">
+                        <span class="badge">#2 This week</span>
+                        <div class="card-img">
+                            <img src="../images/PCrank2.png" alt="Black gaming PC with purple and blue lighting">
+                        </div>
+                        <h2>EdaCore Nebula</h2>
+                        <p class="price">£1,899</p>
+                        <div class="spec"><span>CPU</span><span>Core i7</span></div>
+                        <div class="spec"><span>GPU</span><span>RTX 4080 super</span></div>
+                        <div class="spec"><span>RAM</span><span>16GB</span></div>
+                        <div class="spec"><span>Storage</span><span>1TB</span></div>
+                        <ul class="full-specs">
+                            <li><span>Processor</span><span>Intel Core i7-13700k</span></li>
+                            <li><span>Graphics</span><span>NVIDIA RTX 4080 Super 16GB GDDR6X VRAM</span></li>
+                            <li><span>Memory</span><span>32GB DDR5 5600MHz</span></li>
+                            <li><span>Storage</span><span>2TB NVMe SSD</span></li>
+                            <li><span>Motherboard</span><span>Intel Z790</span></li>
+                            <li><span>Case</span><span>Black tempered-glass mid-tower</span></li>
+                            <li><span>Cooling</span><span>Thermalright Phantom Spirit 120 SE</span></li>
+                            <li><span>Power</span><span>850W 80+ Gold ATX</span></li>
+                            <li><span>OS</span><span>Windows 11 Home or Pro</span></li>
+                            <li><span>Warranty</span><span>2 years</span></li>
+                        </ul>
+                        <button class="view-btn">View full specs</button>
+                        <button class="add-btn" data-name="EdaCore Nebula" data-price="1899">Add to cart</button>
+                    </div>
+
+                    <div class="card">
+                        <span class="badge">#3 This week</span>
+                        <div class="card-img">
+                            <img src="../images/PCrank3.png" alt="Black gaming PC with bright blue fans">
+                        </div>
+                        <h2>EdaCore Azure</h2>
+                        <p class="price">£2,599</p>
+                        <div class="spec"><span>CPU</span><span>Ryzen 7</span></div>
+                        <div class="spec"><span>GPU</span><span>RTX 5080</span></div>
+                        <div class="spec"><span>RAM</span><span>32GB</span></div>
+                        <div class="spec"><span>Storage</span><span>2TB</span></div>
+                        <ul class="full-specs">
+                            <li><span>Processor</span><span>AMD Ryzen 7 9800X3D</span></li>
+                            <li><span>Graphics</span><span>NVIDIA RTX 5080 16GB GDDR7 VRAM</span></li>
+                            <li><span>Memory</span><span>32GB DDR5 6000MHz</span></li>
+                            <li><span>Storage</span><span>2TB M.2 NVMe SSD</span></li>
+                            <li><span>Motherboard</span><span>Gigabyte B650</span></li>
+                            <li><span>Case</span><span>Dual-chamber glass case, side radiator support</span></li>
+                            <li><span>Cooling</span><span>Thermalright Peerless Assassin 120 SE</span></li>
+                            <li><span>Power</span><span>1000W 80+ Gold ATX</span></li>
+                            <li><span>OS</span><span>Windows 11 Home or Pro</span></li>
+                            <li><span>Warranty</span><span>2 years</span></li>
+                        </ul>
+                        <button class="view-btn">View full specs</button>
+                        <button class="add-btn" data-name="EdaCore Azure" data-price="2599">Add to cart</button>
+                    </div>
+
+                    <div class="card">
+                        <span class="badge">#4 This week</span>
+                        <div class="card-img">
+                            <img src="../images/PCrank4.png" alt="Black compact gaming PC with cyan fans">
+                        </div>
+                        <h2>EdaCore Shadow</h2>
+                        <p class="price">£1,199</p>
+                        <div class="spec"><span>CPU</span><span>Ryzen 7</span></div>
+                        <div class="spec"><span>GPU</span><span>RX 9070</span></div>
+                        <div class="spec"><span>RAM</span><span>16GB</span></div>
+                        <div class="spec"><span>Storage</span><span>1TB</span></div>
+                        <ul class="full-specs">
+                            <li><span>Processor</span><span>AMD Ryzen 7 9700X</span></li>
+                            <li><span>Graphics</span><span>Radeon RX 9070 16GB GDDR6 VRAM</span></li>
+                            <li><span>Memory</span><span>32GB (2x16GB) DDR5 5000MHz</span></li>
+                            <li><span>Storage</span><span>1TB NVMe SSD</span></li>
+                            <li><span>Motherboard</span><span>ASRock B650M</span></li>
+                            <li><span>Case</span><span>Compact gaming tower with RGB front</span></li>
+                            <li><span>Cooling</span><span>Thermalright Peerless Assassin 120 SE</span></li>
+                            <li><span>Power</span><span>750W 80+ Gold ATX</span></li>
+                            <li><span>OS</span><span>Windows 11 Home or Pro</span></li>
+                            <li><span>Warranty</span><span>2 years</span></li>
+                        </ul>
+                        <button class="view-btn">View full specs</button>
+                        <button class="add-btn" data-name="EdaCore Shadow" data-price="1199">Add to cart</button>
+                    </div>
+
+                </div>
+            </section>
+
+        </div>
     </main>
+
+    <!-- pop-up for full specs -->
     <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-      <div class="modal-box">
-        <button id="modal-close" class="modal-close" aria-label="Close">&times;</button>
-        <div class="modal-img">
-            <img id="modal-img" src="" alt="">
+        <div class="modal-box">
+            <button id="modal-close" class="modal-close" aria-label="Close">&times;</button>
+            <div class="modal-img">
+                <img id="modal-img" src="" alt="">
+            </div>
+            <div class="modal-info">
+                <h2 id="modal-title"></h2>
+                <p id="modal-price" class="price"></p>
+                <ul id="modal-specs"></ul>
+            </div>
         </div>
-        <div class="modal-info">
-            <h2 id="modal-title"></h2>
-            <p id="modal-price" class="price"></p>
-            <ul id="modal-specs"></ul>
-        </div>
-     </div>
     </div>
 
     <footer>
-        <p>&copy; 2026 EdaCore</p>
-    </footer>
-     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <div>
+    <a href="index.html" class="logo light"><span>Eda</span> Core</a>
+    <p>Built with precision. Made for your passion. Every PC is carefully assembled, thoroughly tested, ready to power your next big thing and delivered in timeframe.</p>
+  </div>
+  <div><small>SHOP</small><a href="prebuilt.html">Pre-Built PCs</a><a href="workstation.html">Build it yourself</a><a href="cart.html">Cart</a><a href="login.html">My account</a></div>
+  <div><small>COMPANY</small><a href="howitworks.html">How it works</a><a href="contact.html">Contact</a></div>
+  <div><small>STATUS</small><p>Workshop online · orders dispatching</p></div>
+  <p class="copy">© 2026 EDACORE TECH LTD. <span>Privacy &amp; legal</span> <span>PRICES IN GBP INC. VAT</span></p>
+</footer>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="../js/script.js"></script>
     <script src="../js/trending.js"></script>
 </body>
