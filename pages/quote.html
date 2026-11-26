@@ -2,29 +2,54 @@
 <html lang="en">
     <head>
         <meta charset="UTF-8">
-        <meta name="veiwpoint" content="width=device-width, initial-scale=1.0">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title> Get a Quote | EdaCore</title>
         <link rel="icon" href="../images/favicon.png">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="../css/style.css">
     </head>
+
     <body>
-        <header>
-            <nav>
-                <a href="../index.html" class="logo">EdaCore</a>
-                <ul>
-                    <li> <a href="../index.htm">Home</a></li>
-                    <li> <a href="builds.html">Builds</a></li>
-                    <li> <a href="gallery.html">Gallery</a></li>
-                    <li> <a href="quote.html">Get a Quote</a></li>
-                </ul>
-            </nav>
-        </header>
         <main>
-            <h1>Get a Quote</h1>
+          <section class="section" style="padding-bottom:30px">
+  <div class="page-head">
+    <div>
+      <p class="label">BUILD IT YOURSELF</p>
+      <h1>Configurator</h1>
+      <p class="muted">Choose one part per category. We check sockets and power as you go.</p>
+    </div>
+    <button class="btn btn-outline" id="resetBtn">↺ Start over</button>
+  </div>
+</section>
+
+<div class="tabs" id="tabs"></div>
+
+<div class="builder">
+  <div>
+    <div class="cat-head"><h2 id="catTitle"></h2><span class="label" id="catCount"></span></div>
+    <div id="options"></div>
+  </div>
+
+  <aside class="summary">
+    <div class="sum-top">
+      <p class="label">UNTITLED BUILD</p>
+      <p>Live total</p>
+      <div id="total">£0</div>
+      <small id="partsCount">0 / 8 parts · inc. VAT · free assembly</small>
+    </div>
+    <div class="sum-list" id="sumList"></div>
+    <div class="sum-bottom">
+      <div id="messages"></div>
+      <button class="btn btn-dark" id="addBtn" disabled>🛒 Add build to cart</button>
+     <button class="btn btn-green" id="saveBtn">Save this build →</button>
+    </div>
+  </aside>
+</div>
         </main>
-        <footer>
-            <p>&copy; 2026 EdaCore</p>
-        </footer>
-        <script src="../js/script.js"></script>
+        <script src="../js/configurator.js"></script>
+
     </body>
 </html>
+
+
