@@ -1,0 +1,287 @@
+var pcs = [
+  //OFFICE
+  { name:"EdaCore ExpertBook", price:449, tag:"OFFICE", desc:"Email, browsing and documents on a budget.", img:"", light:true,
+    cpu:"Core i3-14100", gpu:"Integrated Intel UHD 730", ram:"8GB DDR4-3200", storage:"256GB NVMe", mobo:"MSI PRO H610M-E DDR4" },
+
+  { name:"EdaCore Surface", price:549, tag:"OFFICE", desc:"Reliable all-rounder for daily work.", img:"", light:true,
+    cpu:"Ryzen 5 5600G", gpu:"Integrated Radeon", ram:"16GB DDR4-3200", storage:"512GB NVMe", mobo:"MSI B550M PRO-VDH WiFi" },
+
+  { name:"EdaCore Office Lite", price:649, tag:"OFFICE", desc:"Everyday basics, done right.", img:"", light:true,
+    cpu:"Ryzen 5 7600", gpu:"Integrated Radeon", ram:"16GB DDR5-5600", storage:"1TB NVMe", mobo:"MSI B650 Tomahawk" },
+
+  { name:"EdaCore ZenBook", price:749, tag:"OFFICE", desc:"Fast multitasking with plenty of tabs open.", img:"", light:true,
+    cpu:"Core i5-14400", gpu:"Integrated Intel UHD 730", ram:"16GB DDR5-5600", storage:"512GB NVMe", mobo:"MSI PRO B760M-A" },
+
+  { name:"EdaCore Swift Pro", price:849, tag:"OFFICE", desc:"Strong integrated graphics, no extra card needed.", img:"", light:true,
+    cpu:"Ryzen 7 8700G", gpu:"Integrated Radeon 780M", ram:"32GB DDR5-5600", storage:"1TB NVMe", mobo:"ASUS Prime B650M-A WiFi" },
+
+  { name:"EdaCore FrameDesk", price:999, tag:"OFFICE", desc:"Built for teams, easy to manage and support.", img:"", light:true,
+    cpu:"Core i5-14500", gpu:"Integrated Intel UHD 770", ram:"16GB DDR5-5600", storage:"1TB NVMe", mobo:"ASUS Pro B760M-CT-CSM" },
+
+  { name:"EdaCore Business Pro", price:1199, tag:"OFFICE", desc:"Power for spreadsheets, calls and heavy multitasking.", img:"", light:true,
+    cpu:"Core i7-14700", gpu:"Integrated Intel UHD 770", ram:"32GB DDR5-5600", storage:"1TB NVMe", mobo:"Gigabyte B760M DS3H" },
+
+  //GAMING 
+  { name:"EdaCore Spark", price:799, tag:"GAMING", desc:"1080p esports, ready out of the box.", img:"", light:false,
+    cpu:"Ryzen 5 5500", gpu:"GeForce RTX 5050 8GB", ram:"16GB DDR4-3200", storage:"512GB NVMe", mobo:"MSI B550 Gaming Plus" },
+
+  { name:"EdaCore Pulse", price:999, tag:"GAMING", desc:"Smooth 1080p at high settings.", img:"", light:false,
+    cpu:"Core i5-14400F", gpu:"GeForce RTX 5060 8GB", ram:"16GB DDR5-5600", storage:"1TB NVMe", mobo:"MSI PRO B760M-A" },
+
+  { name:"EdaCore Vortex", price:1199, tag:"GAMING", desc:"The sweet spot for 1080p to 1440p.", img:"", light:false,
+    cpu:"Ryzen 5 7600", gpu:"GeForce RTX 5060 Ti 16GB", ram:"16GB DDR5-5600", storage:"1TB NVMe", mobo:"MSI MAG B650M Mortar WiFi" },
+
+  { name:"EdaCore Nova", price:1399, tag:"GAMING", desc:"Next-gen platform built for 1440p.", img:"", light:false,
+    cpu:"Core Ultra 5 245K", gpu:"GeForce RTX 5060 Ti 16GB", ram:"32GB DDR5-6000", storage:"1TB NVMe", mobo:"MSI MAG B860 Tomahawk WiFi" },
+
+  { name:"EdaCore Titan", price:1599, tag:"GAMING", desc:"1440p high settings, no compromise.", img:"", light:false,
+    cpu:"Ryzen 7 7700", gpu:"GeForce RTX 5070 12GB", ram:"32GB DDR5-6000", storage:"1TB NVMe", mobo:"MSI B650 Tomahawk" },
+
+  { name:"EdaCore Phantom", price:1799, tag:"GAMING", desc:"Play, stream and create at once.", img:"", light:false,
+    cpu:"Core i7-14700K", gpu:"GeForce RTX 5070 12GB", ram:"32GB DDR5-6000", storage:"2TB NVMe", mobo:"ASUS TUF Gaming Z790-Plus WiFi" },
+
+  { name:"EdaCore Infernape", price:2199, tag:"GAMING", desc:"High-fps 1440p with ray tracing.", img:"", light:false,
+    cpu:"Ryzen 7 7800X3D", gpu:"GeForce RTX 5070 Ti 16GB", ram:"32GB DDR5-6000", storage:"2TB NVMe", mobo:"MSI MAG X670E Tomahawk WiFi" },
+
+  { name:"EdaCore Apex", price:2799, tag:"GAMING", desc:"4K gaming without breaking a sweat.", img:"", light:false,
+    cpu:"Core Ultra 7 265K", gpu:"GeForce RTX 5080 16GB", ram:"32GB DDR5-6400", storage:"2TB NVMe", mobo:"ASUS ROG Strix Z890-E Gaming WiFi" },
+
+  { name:"EdaCore Arceus", price:3499, tag:"GAMING", desc:"4K gaming plus serious creator power.", img:"", light:false,
+    cpu:"Ryzen 9 9900X", gpu:"GeForce RTX 5080 16GB", ram:"64GB DDR5-6000", storage:"2TB NVMe", mobo:"ASUS ROG Strix X870E-E Gaming WiFi" },
+
+  { name:"EdaCore Slakoth", price:4999, tag:"GAMING", desc:"Maxed-out 4K and ray tracing, no limits.", img:"", light:false,
+    cpu:"Ryzen 9 9950X3D", gpu:"GeForce RTX 5090 32GB", ram:"64GB DDR5-6400", storage:"4TB NVMe", mobo:"ASUS ROG Crosshair X870E Hero" },
+
+  // CREATOR 
+  { name:"EdaCore ProCreate Audio", price:999, tag:"CREATOR", desc:"Quiet and fast for music production.", img:"", light:true,
+    cpu:"Ryzen 7 7700", gpu:"Integrated Radeon", ram:"32GB DDR5-5600", storage:"2TB NVMe", mobo:"ASUS Prime B650M-A WiFi" },
+
+  { name:"EdaCore ProArt", price:1099, tag:"CREATOR", desc:"Your first step into editing and design.", img:"", light:false,
+    cpu:"Ryzen 5 7600", gpu:"GeForce RTX 5050 8GB", ram:"32GB DDR5-5600", storage:"1TB NVMe", mobo:"MSI PRO B650M-A WiFi" },
+
+  { name:"EdaCore Workplace", price:1299, tag:"CREATOR", desc:"Fast RAW editing and batch exports.", img:"", light:false,
+    cpu:"Core i5-14600K", gpu:"GeForce RTX 5060 8GB", ram:"32GB DDR5-5600", storage:"1TB NVMe", mobo:"MSI PRO Z790-P WiFi" },
+
+  { name:"EdaCore Creator Studio", price:1499, tag:"CREATOR", desc:"Photo, video and design work made smooth.", img:"", light:false,
+    cpu:"Ryzen 7 7700", gpu:"GeForce RTX 5050 8GB", ram:"32GB DDR5-6000", storage:"1TB NVMe", mobo:"MSI B650 Tomahawk" },
+
+  { name:"EdaCore Stream", price:1699, tag:"CREATOR", desc:"Play, stream and record without lag.", img:"", light:false,
+    cpu:"Ryzen 7 7700X", gpu:"GeForce RTX 5060 Ti 16GB", ram:"32GB DDR5-6000", storage:"2TB NVMe", mobo:"ASUS TUF Gaming B650-Plus WiFi" },
+
+  { name:"EdaCore ProCreate", price:1899, tag:"CREATOR", desc:"Smooth 4K timelines and quick renders.", img:"", light:false,
+    cpu:"Core i7-14700K", gpu:"GeForce RTX 5070 12GB", ram:"64GB DDR5-5600", storage:"2TB NVMe", mobo:"ASUS ProArt Z790-Creator WiFi" },
+
+  { name:"EdaCore Hitmonchan", price:1999, tag:"CREATOR", desc:"Rendering, CAD and large projects.", img:"", light:false,
+    cpu:"Ryzen 9 7900", gpu:"GeForce RTX 5060 Ti 16GB", ram:"64GB DDR5-5600", storage:"2TB NVMe", mobo:"ASUS ProArt B650-Creator" },
+
+  { name:"EdaCore Cerelac", price:2199, tag:"CREATOR", desc:"Modeling, animation and GPU rendering.", img:"", light:false,
+    cpu:"Ryzen 9 7900X", gpu:"GeForce RTX 5070 Ti 16GB", ram:"64GB DDR5-6000", storage:"2TB NVMe", mobo:"ASUS ProArt B650-Creator" },
+
+  { name:"EdaCore Snorlax", price:2699, tag:"CREATOR", desc:"Pro-grade power for demanding projects.", img:"", light:false,
+    cpu:"Core Ultra 9 285K", gpu:"GeForce RTX 5080 16GB", ram:"64GB DDR5-6400", storage:"2TB NVMe", mobo:"ASUS ProArt Z890-Creator WiFi" },
+
+  { name:"EdaCore Jumpluff", price:2999, tag:"CREATOR", desc:"Top-tier power for professional workloads.", img:"", light:false,
+    cpu:"Ryzen 9 9950X", gpu:"GeForce RTX 5070 12GB", ram:"64GB DDR5-6000", storage:"2TB NVMe", mobo:"ASUS ProArt X870E-Creator WiFi" },
+
+  { name:"EdaCore Articuno", price:3499, tag:"CREATOR", desc:"Heavy 8K edits and big scenes, handled.", img:"", light:false,
+    cpu:"Ryzen 9 9950X", gpu:"GeForce RTX 5080 16GB", ram:"96GB DDR5-6000", storage:"4TB NVMe", mobo:"ASUS ProArt X870E-Creator WiFi" },
+
+  { name:"EdaCore ArkBok", price:4999, tag:"CREATOR", desc:"The ultimate creative machine.", img:"", light:false,
+    cpu:"Ryzen 9 9950X3D", gpu:"GeForce RTX 5090 32GB", ram:"128GB DDR5-5600", storage:"4TB NVMe", mobo:"ASUS ProArt X870E-Creator WiFi" }
+]; 
+
+var recommendedNames = ["EdaCore Titan", "EdaCore Creator Studio", "EdaCore Infernape", "EdaCore Business Pro", "EdaCore Apex"];
+var trendingNames    = ["EdaCore Office Lite", "EdaCore Stream", "EdaCore Spark"];
+
+// Top parts this week: name, "BRAND · TYPE", price
+var topParts = [
+  ["Liquid Freezer III 360",    "ARCTIC · COOLER", 99],
+  ["Trident Z5 32GB DDR5-6000", "G.SKILL · RAM",   109],
+  ["H6 Flow",                   "NZXT · CASE",     119],
+  ["RM850x 850W",               "CORSAIR · PSU",   139],
+  ["SN850X 2TB NVMe",           "WD BLACK · SSD",  149],
+  ["Ryzen 7 7800X3D",           "AMD · CPU",       349],
+  ["Core i9-14900K",            "INTEL · CPU",     539],
+  ["GeForce RTX 4070 Super",    "NVIDIA · GPU",    579],
+  ["GeForce RTX 4090",          "NVIDIA · GPU",   1749]
+];
+
+function pickPcs(names){
+  var clean = s => s.trim().toLowerCase();
+  return names.map(n => pcs.find(p => clean(p.name) === clean(n))).filter(Boolean);
+}
+
+// Shows a price as £1,299 (kept here so data.js doesn't need any other file)
+function formatPrice(n){
+  return "£" + n.toLocaleString("en-GB");
+}
+
+// ===== PC PICTURES =====
+// Each PC uses its own picture if you fill in  img:"images/your-photo.jpg"
+// Otherwise it uses its section's picture: images/gaming.svg,
+// images/creator.svg or images/office.svg
+// If a picture can't be found, the grey "PC IMAGE" box shows instead.
+var sectionPictures = {
+  GAMING:  "images/gaming.svg",
+  CREATOR: "images/creator.svg",
+  OFFICE:  "images/office.svg"
+};
+function pictureOf(pc){
+  return pc.img || sectionPictures[pc.tag] || "";
+}
+function pictureHTML(pc){
+  var src = pictureOf(pc);
+  return src
+    ? `<img src="${src}" alt="${pc.name}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" onerror="this.remove()">`
+    : "";
+}
+
+// One product card
+function cardHTML(b){
+  return `
+  <article class="card">
+    <div class="img-box ${b.light ? "light" : ""}">PC IMAGE${pictureHTML(b)}<span class="badge" style="z-index:1">${b.tag}</span></div>
+    <div class="card-body">
+      <div class="card-title"><span>${b.name}</span><span>${formatPrice(b.price)}</span></div>
+      <p class="card-desc">${b.desc}</p>
+      <div class="specs">
+        <div><small>CPU</small>${b.cpu}</div>
+        <div><small>GPU</small>${b.gpu}</div>
+        <div><small>RAM</small>${b.ram}</div>
+        <div><small>STORAGE</small>${b.storage}</div>
+      </div>
+      <button class="btn btn-outline small add-btn">Add to cart</button>
+    </div>
+  </article>`;
+}
+
+// Ranked "top parts" list
+function partsListHTML(){
+  return topParts.map((p,i) => `
+  <li>
+    <em>${String(i+1).padStart(2,"0")}</em>
+    <div>${p[0]}<small>${p[1]}</small></div>
+    <span>${formatPrice(p[2])}</span>
+  </li>`).join("");
+}
+
+function initViewer() {
+
+  //The look of the pop-up
+  document.head.insertAdjacentHTML("beforeend", `
+  <style>
+    #viewer { display:none; position:fixed; inset:0; z-index:1000;
+              background:rgba(0,0,0,.85); align-items:center; justify-content:center; padding:30px 100px; }
+    #viewer.open { display:flex; }
+    #viewer .box { position:relative; width:100%; max-width:1100px; max-height:100%; overflow:auto;
+                   display:grid; grid-template-columns:1fr 1fr; background:#fff; }
+    #viewer .pic { position:relative; min-height:420px; display:flex; align-items:center; justify-content:center;
+                   background:#222; color:#888; font-family:'Space Mono',monospace; }
+    #viewer .pic img { width:100%; height:100%; object-fit:cover; }
+    #viewer .info { padding:44px 40px; }
+    #viewer .info small { font-family:'Space Mono',monospace; color:#777; letter-spacing:.15em; }
+    #viewer .info h2 { font-size:34px; font-weight:700; margin:10px 0 6px; }
+    #viewer .info h3 { font-size:26px; font-weight:700; }
+    #viewer .row { display:flex; justify-content:space-between; gap:20px; padding:10px 0; border-top:1px solid #e4e4e4; }
+    #viewer .row span:first-child { font-size:14px; color:#444; white-space:nowrap; }
+    #viewer .row b { font-family:'Space Mono',monospace; font-weight:400; font-size:11px; color:#aaa; margin-right:6px; }
+    #viewer .row span:last-child { text-align:right; font-weight:500; }
+    #viewer .add { width:100%; margin-top:22px; padding:16px; font-size:16px; font-weight:500;
+                   background:#0a0a0a; color:#fff; border:1px solid #0a0a0a; cursor:pointer; }
+    #viewer .add:hover { background:#333; }
+    #viewer .close { position:absolute; top:12px; right:12px; width:40px; height:40px;
+                     background:#fff; border:1px solid #000; font-size:22px; cursor:pointer; }
+    #viewer .arrow { position:absolute; top:50%; transform:translateY(-50%); width:60px; height:60px;
+                     background:#fff; border:1px solid #000; font-size:32px; cursor:pointer; }
+    #viewer .arrow:hover { background:#c6ff00; }
+    #viewer .prev { left:20px; }
+    #viewer .next { right:20px; }
+    @media (max-width:900px) {
+      #viewer { padding:16px 16px 90px; }
+      #viewer .box { grid-template-columns:1fr; }
+      #viewer .pic { min-height:200px; }
+      #viewer .info { padding:25px; }
+      #viewer .arrow { top:auto; bottom:16px; transform:none; }
+    }
+  </style>`);
+
+  //The pop-up itself
+  document.body.insertAdjacentHTML("beforeend", `
+  <div id="viewer">
+    <button class="arrow prev">&lt;</button>
+    <div class="box">
+      <button class="close">×</button>
+      <div class="pic"></div>
+      <div class="info"></div>
+    </div>
+    <button class="arrow next">&gt;</button>
+  </div>`);
+
+  const viewer = document.getElementById("viewer");
+  let cardList = [];  
+  let current  = 0;    
+
+  
+  function findPc(card) {
+    var title = card.querySelector(".card-title span");
+    if (!title) return null;
+    return pcs.find(p => p.name.trim() === title.textContent.trim());
+  }
+
+  // Show one PC
+  function showPc(i) {
+    current = (i + cardList.length) % cardList.length; 
+    var pc = findPc(cardList[current]);
+
+    var parts = [
+      ["01", "Processor",     pc.cpu],
+      ["02", "Graphics card", pc.gpu],
+      ["03", "Motherboard",   pc.mobo],
+      ["04", "Memory",        pc.ram],
+      ["05", "Storage",       pc.storage]
+    ];
+
+    viewer.querySelector(".pic").innerHTML = "PC IMAGE" + pictureHTML(pc);
+    viewer.querySelector(".info").innerHTML = `
+      <small>${pc.tag} · ${current + 1} / ${cardList.length}</small>
+      <h2>${pc.name}</h2>
+      <h3>${formatPrice(pc.price)}</h3>
+      <p style="color:#777;margin:10px 0 20px">${pc.desc}</p>
+      ${parts.map(p => `<div class="row"><span><b>${p[0]}</b>${p[1]}</span><span>${p[2] || "–"}</span></div>`).join("")}
+      <button class="add">🛒 Add to cart</button>`;
+
+    viewer.querySelector(".add").onclick = () => {
+      var cardButton = cardList[current].querySelector(".add-btn");
+      if (cardButton) cardButton.click();
+      viewer.querySelector(".add").textContent = "✓ Added to cart";
+    };
+  }
+
+  // 4) Click a card -> open
+  document.addEventListener("click", e => {
+    var card = e.target.closest(".card");
+    if (!card || e.target.closest("button") || !findPc(card)) return;
+
+    // only the cards you can see in that section
+    cardList = [...card.parentElement.querySelectorAll(".card")]
+      .filter(c => c.offsetParent !== null && findPc(c));
+    showPc(cardList.indexOf(card));
+    viewer.classList.add("open");
+  });
+
+  // 5) Buttons and keys
+  viewer.querySelector(".prev").onclick  = () => showPc(current - 1);
+  viewer.querySelector(".next").onclick  = () => showPc(current + 1);
+  viewer.querySelector(".close").onclick = () => viewer.classList.remove("open");
+  viewer.onclick = e => { if (e.target === viewer) viewer.classList.remove("open"); };   // click outside
+
+  document.addEventListener("keydown", e => {
+    if (!viewer.classList.contains("open")) return;
+    if (e.key === "ArrowLeft")  showPc(current - 1);
+    if (e.key === "ArrowRight") showPc(current + 1);
+    if (e.key === "Escape")     viewer.classList.remove("open");
+  });
+}
+
+if (document.body) initViewer();
+else document.addEventListener("DOMContentLoaded", initViewer);

@@ -1007,6 +1007,7 @@ footer .copy {
   .trending-page .card .img-box,
   .trending-page .card .photo   { height: 240px; }
 }
+
 .hiw-steps {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1453,6 +1454,7 @@ footer .copy {
 .steps:has(.step-img):not(:has(.step:not(.hidden))) {
   border: 0;
 }
+
 /* each step is a dark box with the photo behind the text */
 .step:has(.step-img) {
   position: relative;
@@ -2030,3 +2032,25 @@ footer .copy {
   gap: 8px;
 }
 .auth-row .remember input { margin: 0; }
+
+
+/* =========================================================
+   TRENDING PAGE: "More trending" Gaming / Creator / Office groups
+   ========================================================= */
+.trend-more            { padding-top: 0; }
+.trend-more > .section-head { align-items: center; }
+.trend-block           { margin-top: 40px; }
+.trend-block:first-child { margin-top: 0; }
+.trend-block .section-head { border-bottom: 1px solid var(--line); }
+
+/* 4 PCs side by side on a wide screen, 2 on tablets, 1 on phones */
+#trendSections .grid-2 { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 1100px) {
+  #trendSections .grid-2 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  #trendSections .grid-2 { grid-template-columns: 1fr; }
+}
+@media (max-width: 900px) {
+  .trend-more > .section-head { align-items: flex-start; }
+}

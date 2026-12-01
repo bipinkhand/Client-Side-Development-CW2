@@ -240,6 +240,25 @@
             </section>
 
         </div>
+
+        <!-- MORE TRENDING: friend's Gaming / Creator / Office groups with filters -->
+        <section class="section trend-more">
+            <div class="section-head">
+                <div>
+                    <p class="label">MORE TRENDING</p>
+                    <h2>Trending by category</h2>
+                </div>
+                <div class="filters" id="trendFilters">
+                    <button class="active" data-go="all">All</button>
+                    <button data-go="trend-gaming">Gaming</button>
+                    <button data-go="trend-creator">Creator</button>
+                    <button data-go="trend-office">Office</button>
+                </div>
+            </div>
+
+            <!-- filled in by trending.js from data.js -->
+            <div id="trendSections"></div>
+        </section>
     </main>
 
     <!-- pop-up for full specs -->
@@ -268,8 +287,9 @@
   <p class="copy">© 2026 EDACORE TECH LTD. <span>Privacy &amp; legal</span> <span>PRICES IN GBP INC. VAT</span></p>
 </footer>
 
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-    <script src="../js/script.js"></script>
+    <script src="../js/cart.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/data.js"></script>
     <script src="../js/trending.js"></script>
 </body>
 </html>
