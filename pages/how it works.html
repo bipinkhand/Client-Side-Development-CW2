@@ -8,23 +8,41 @@
         <link rel="stylesheet" href="../css/style.css">
     </head>
     <body>
-        <header>
-            <nav>
-                <a href="../index.html" class="logo">EdaCore</a>
-                <ul>
-                    <li> <a href="../index.htm">Home</a></li>
-                    <li> <a href="builds.html">Builds</a></li>
-                    <li> <a href="gallery.html">Gallery</a></li>
-                    <li> <a href="quote.html">Get a Quote</a></li>
-                </ul>
-            </nav>
-        </header>
+<header class="nav">
+  <a href="index.html" class="logo"><span>Eda</span> Core</a>
+  <nav id="menu">
+    <a href="workstation.html">Workstation</a>
+    <a href="recommended.html">Recommended</a>
+    <a href="trending.html">Trending</a>
+    <a href="howitworks.html">How it works</a>
+    <a href="contact.html">Contact Us</a>
+  </nav>
+  <div class="nav-right">
+    <a class="cart" href="cart.html" aria-label="Cart">🛒 <span id="cartCount">0</span></a>
+    <a class="btn btn-outline small" id="loginBtn" href="login.html">Log In</a>
+    <button class="burger" id="burger" aria-label="Menu">☰</button>
+  </div>
+</header>
         <main>
-            <h1>Builds</h1>
+            <h1>How It Works</h1>
+            <p>Welcome to our platform! Here's how it all comes together:</p>
+            <ol>
+                <li>Sign up and create your account</li>
+                <li>Browse our collection of high-quality builds</li>
+                <li>Add items to your cart and proceed to checkout</li>
+                <li>Complete your purchase and receive your order</li>
+            </ol>
         </main>
         <footer>
-            <p>&copy; 2026 EdaCore</p>
-        </footer>
+  <div>
+    <a href="index.html" class="logo light"><span>Eda</span> Core</a>
+    <p>Precision-engineered hardware for creators, professionals and competitive gamers. Assembled, stress-tested and dispatched in 5 working days.</p>
+  </div>
+  <div><small>SHOP</small><a href="prebuilt.html">Pre-Built PCs</a><a href="configurator.html">Build it yourself</a><a href="cart.html">Cart</a><a href="login.html">My account</a></div>
+  <div><small>COMPANY</small><a href="howitworks.html">How it works</a><a href="contact.html">Contact</a></div>
+  <div><small>STATUS</small><p><i class="dot"></i> Workshop online — orders dispatching</p></div>
+  <p class="copy">© 2026 EDACORE TECH LTD. <span>SAMPLE CATALOGUE · PRICES IN GBP INC. VAT</span></p>
+</footer>
         <script src="../js/script.js"></script>
     </body>
 </html>

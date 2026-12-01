@@ -1,55 +1,80 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title> Get a Quote | EdaCore</title>
-        <link rel="icon" href="../images/favicon.png">
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-        <link rel="stylesheet" href="../css/style.css">
-    </head>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configurator | EdaCore</title>
+    <link rel="icon" href="../images/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
 
-    <body>
-        <main>
-          <section class="section" style="padding-bottom:30px">
-  <div class="page-head">
+<header class="nav">
+  <a href="index.html" class="logo"><span>Eda</span> Core</a>
+  <nav id="menu">
+    <a href="workstation.html">Workstation</a>
+    <a href="recommended.html">Recommended</a>
+    <a href="trending.html">Trending</a>
+    <a href="howitworks.html">How it works</a>
+    <a href="contact.html">Contact Us</a>
+  </nav>
+  <div class="nav-right">
+    <a class="cart" href="cart.html" aria-label="Cart">🛒 <span id="cartCount">0</span></a>
+    <a class="btn btn-outline small" id="loginBtn" href="login.html">Log In</a>
+    <button class="burger" id="burger" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<main>
+  <section class="section" style="padding-bottom:30px">
+    <div class="page-head">
+      <div>
+        <p class="label">BUILD IT YOURSELF</p>
+        <h1>Configurator</h1>
+        <p class="muted">Choose one part per category. We check sockets and power as you go.</p>
+      </div>
+      <button class="btn btn-outline" id="resetBtn">↺ Start over</button>
+    </div>
+  </section>
+
+  <div class="tabs" id="tabs"></div>
+
+  <div class="builder">
     <div>
-      <p class="label">BUILD IT YOURSELF</p>
-      <h1>Configurator</h1>
-      <p class="muted">Choose one part per category. We check sockets and power as you go.</p>
+      <div class="cat-head"><h2 id="catTitle"></h2><span class="label" id="catCount"></span></div>
+      <div id="options"></div>
     </div>
-    <button class="btn btn-outline" id="resetBtn">↺ Start over</button>
+
+    <aside class="summary">
+      <div class="sum-top">
+        <p class="label">UNTITLED BUILD</p>
+        <p>Live total</p>
+        <div id="total">£0</div>
+        <small id="partsCount">0 / 8 parts · inc. VAT · free assembly</small>
+      </div>
+      <div class="sum-list" id="sumList"></div>
+      <div class="sum-bottom">
+        <div id="messages"></div>
+        <button class="btn btn-dark" id="addBtn" disabled>🛒 Add build to cart</button>
+        <button class="btn btn-green" id="saveBtn">Save this build →</button>
+      </div>
+    </aside>
   </div>
-</section>
+</main>
 
-<div class="tabs" id="tabs"></div>
-
-<div class="builder">
+<footer>
   <div>
-    <div class="cat-head"><h2 id="catTitle"></h2><span class="label" id="catCount"></span></div>
-    <div id="options"></div>
+    <a href="index.html" class="logo light"><span>Eda</span> Core</a>
+    <p>Precision-engineered hardware for creators, professionals and competitive gamers. Assembled, stress-tested and dispatched in 5 working days.</p>
   </div>
+  <div><small>SHOP</small><a href="prebuilt.html">Pre-Built PCs</a><a href="workstation.html">Build it yourself</a><a href="cart.html">Cart</a><a href="login.html">My account</a></div>
+  <div><small>COMPANY</small><a href="howitworks.html">How it works</a><a href="contact.html">Contact</a></div>
+  <div><small>STATUS</small><p><i class="dot"></i> Workshop online — orders dispatching</p></div>
+  <p class="copy">© 2026 EDACORE TECH LTD. <span>SAMPLE CATALOGUE · PRICES IN GBP INC. VAT</span></p>
+</footer>
 
-  <aside class="summary">
-    <div class="sum-top">
-      <p class="label">UNTITLED BUILD</p>
-      <p>Live total</p>
-      <div id="total">£0</div>
-      <small id="partsCount">0 / 8 parts · inc. VAT · free assembly</small>
-    </div>
-    <div class="sum-list" id="sumList"></div>
-    <div class="sum-bottom">
-      <div id="messages"></div>
-      <button class="btn btn-dark" id="addBtn" disabled>🛒 Add build to cart</button>
-     <button class="btn btn-green" id="saveBtn">Save this build →</button>
-    </div>
-  </aside>
-</div>
-        </main>
-        <script src="../js/workstation.js"></script>
-
-    </body>
+<script src="../js/workstation.js"></script>
+</body>
 </html>
-
-
