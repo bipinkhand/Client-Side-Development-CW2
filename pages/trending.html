@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trending – EdaCore Tech</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono&display=swap" rel="stylesheet">
+    <link rel="icon" href="images/favicon.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Background video for the whole page: save your video as images/video.mp4 -->
+<video class="site-bg-video" src="images/video.mp4" autoplay muted loop playsinline></video>
+<div class="site-bg-shade"></div>
+<div class="container">
+     
+
+<header class="nav">
+  <a href="index.html" class="logo"><span>Eda</span> Core</a>
+  <nav id="menu">
+    <a href="workstation.html">Workstation</a>
+    <a href="recommended.html">Recommended</a>
+    <a href="trending.html">Trending</a>
+    <a href="howitworks.html">How it works</a>
+    <a href="contact.html">Contact Us</a>
+  </nav> 
+
+  <div class="nav-right">
+    <a class="cart" href="cart.html" aria-label="Cart">🛒 <span id="cartCount">0</span></a>
+    <a class="btn btn-outline small" id="loginBtn" href="login.html">Log In</a>
+    <!-- ===== SMALL MENU (no JavaScript) ===== -->
+    <input type="checkbox" id="menuToggle" class="menu-toggle" hidden>
+    <label for="menuToggle" class="menu-btn">Menu <span class="menu-icon">☰</span></label>
+    <label for="menuToggle" class="menu-outside" aria-hidden="true"></label>
+    
+    <div class="site-menu">
+      <div class="menu-col">
+        <small>SHOP</small>
+        <a href="index.html" class="current">Home</a>
+        <a href="prebuilt.html">Pre Built</a>
+        <a href="workstation.html">Workstation</a>
+        <a href="recommended.html">Recommended</a>
+        <a href="trending.html">Trending</a>
+      </div>
+      <div class="menu-col">
+        <small>COMPANY</small>
+        <a href="howitworks.html">How it works</a>
+        <a href="contact.html">Contact Us</a>
+        <small>ACCOUNT</small>
+        <a href="cart.html">Cart</a>
+        <a href="login.html">Log In / My account</a>
+      </div>
+    </div>
+</header>
+
+    <main>
+        <div class="trending-layout">
+
+            <div class="left-col">
+
+                <div class="trending-head">
+                    <p class="label"><a href="index.html">← HOME</a> &nbsp;/&nbsp; TRENDING THIS WEEK</p>
+                    <h1>The builds everyone wants.</h1>
+                    <p class="intro">Fresh from our workshop, these four PCs are flying out of the door. Pick one as it is, or use it as a starting point and make it your own.</p>
+                </div>
+
+                <div class="facts">
+                    <div class="fact"><strong>5 days</strong><span>average build time</span></div>
+                    <div class="fact"><strong>48 hrs</strong><span>stress testing</span></div>
+                    <div class="fact"><strong>2 years</strong><span>warranty included</span></div>
+                </div>
+
+                <section class="section" id="popular">
+                    <p class="label">POPULAR PARTS</p>
+                    <h2>What people are adding to their builds</h2>
+                    <p class="intro">The parts our customers pick most, based on this month's orders (demo data).</p>
+
+                    <div class="parts">
+
+                        <div class="part-card">
+                            <h3>Graphics cards</h3>
+                            <div class="part">
+                                <div class="part-top"><span>RTX 5070</span><span>38%</span></div>
+                                <div class="bar" aria-hidden="true"><div class="bar-fill" data-percent="38"></div></div>
+                            </div>
+                            <div class="part">
+                                <div class="part-top"><span>RTX 5080</span><span>27%</span></div>
+                                <div class="bar" aria-hidden="true"><div class="bar-fill" data-percent="27"></div></div>
+                            </div>
+                            <div class="part">
+                                <div class="part-top"><span>RX 9070 XT</span><span>21%</span></div>
+                                <div class="bar" aria-hidden="true"><div class="bar-fill" data-percent="21"></div></div>
+                            </div>
+                        </div>
+
+                        <div class="part-card">
+                            <h3>Processors</h3>
+                            <div class="part">
+                                <div class="part-top"><span>Ryzen 7 9800X3D</span><span>41%</span></div>
+                                <div class="bar" aria-hidden="true"><div class="bar-fill" data-percent="41"></div></div>
+                            </div>
+                            <div class="part">
+                                <div class="part-top"><span>Ryzen 5 9600X</span><span>27%</span></div>
+                                <div class="bar" aria-hidden="true"><div class="bar-fill" data-percent="27"></div></div>
+                            </div>
+                            <div class="part">
+                                <div class="part-top"><span>Core i7-14700K</span><span>18%</span></div>
+                                <div class="bar" aria-hidden="true"><div class="bar-fill" data-percent="18"></div></div>
+                            </div>
+                        </div>
+
+                        <div class="part-card">
+                            <h3>Memory</h3>
+                            <div class="part">
+                                <div class="part-top"><span>32GB DDR5</span><span>52%</span></div>
+                                <div class="bar" aria-hidden="true"><div class="bar-fill" data-percent="52"></div></div>
+                            </div>
+                            <div class="part">
+                                <div class="part-top"><span>16GB DDR5</span><span>31%</span></div>
+                                <div class="bar" aria-hidden="true"><div class="bar-fill" data-percent="31"></div></div>
+                            </div>
+                            <div class="part">
+                                <div class="part-top"><span>64GB DDR5</span><span>12%</span></div>
+                                <div class="bar" aria-hidden="true"><div class="bar-fill" data-percent="12"></div></div>
+                            </div>
+                        </div>
+
+                        <div class="part-card">
+                            <h3>Storage</h3>
+                            <div class="part">
+                                <div class="part-top"><span>2TB NVMe SSD</span><span>46%</span></div>
+                                <div class="bar" aria-hidden="true"><div class="bar-fill" data-percent="46"></div></div>
+                            </div>
+                            <div class="part">
+                                <div class="part-top"><span>1TB NVMe SSD</span><span>38%</span></div>
+                                <div class="bar" aria-hidden="true"><div class="bar-fill" data-percent="38"></div></div>
+                            </div>
+                            <div class="part">
+                                <div class="part-top"><span>4TB NVMe SSD</span><span>9%</span></div>
+                                <div class="bar" aria-hidden="true"><div class="bar-fill" data-percent="9"></div></div>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+            </div>
+
+        
+            <section id="trending">
+                <div class="cards">
+
+                    <div class="card">
+                        <span class="badge">#1 This week</span>
+                        <div class="card-img">
+                            <img src="images/infernape.png" alt="Black gaming PC with RGB fans">
+                        </div>
+                        <h2>EdaCore Infernape</h2>
+                        <p class="price">£2,199</p>
+                        <div class="spec"><span>CPU</span><span>Ryzen 7</span></div>
+                        <div class="spec"><span>GPU</span><span>RTX 5070 Ti</span></div>
+                        <div class="spec"><span>RAM</span><span>32GB</span></div>
+                        <div class="spec"><span>Storage</span><span>2TB</span></div>
+                        <ul class="full-specs">
+                            <li><span>Processor</span><span>AMD Ryzen 7 7800X3D</span></li>
+                            <li><span>Graphics</span><span>GeForce RTX 5070 Ti 16GB</span></li>
+                            <li><span>Memory</span><span>32GB DDR5-6000</span></li>
+                            <li><span>Storage</span><span>2TB NVMe SSD</span></li>
+                            <li><span>Motherboard</span><span>MSI MAG X670E Tomahawk WiFi</span></li>
+                            <li><span>OS</span><span>Windows 11 Home or Pro</span></li>
+                            <li><span>Warranty</span><span>2 years</span></li>
+                        </ul>
+                        <button class="view-btn">View full specs</button>
+                        <button class="add-btn" data-name="EdaCore Infernape" data-price="2199">Add to cart</button>
+                    </div>
+
+                    <div class="card">
+                        <span class="badge">#2 This week</span>
+                        <div class="card-img">
+                            <img src="images/arceus.jpg" alt="Black gaming PC with purple and blue lighting">
+                        </div>
+                        <h2>EdaCore Arceus</h2>
+                        <p class="price">£3,499</p>
+                        <div class="spec"><span>CPU</span><span>Ryzen 9</span></div>
+                        <div class="spec"><span>GPU</span><span>RTX 5080</span></div>
+                        <div class="spec"><span>RAM</span><span>64GB</span></div>
+                        <div class="spec"><span>Storage</span><span>2TB</span></div>
+                        <ul class="full-specs">
+                            <li><span>Processor</span><span>AMD Ryzen 9 9900X</span></li>
+                            <li><span>Graphics</span><span>GeForce RTX 5080 16GB</span></li>
+                            <li><span>Memory</span><span>64GB DDR5-6000</span></li>
+                            <li><span>Storage</span><span>2TB NVMe SSD</span></li>
+                            <li><span>Motherboard</span><span>ASUS ROG Strix X870E-E Gaming WiFi</span></li>
+                            <li><span>OS</span><span>Windows 11 Home or Pro</span></li>
+                            <li><span>Warranty</span><span>2 years</span></li>
+                        </ul>
+                        <button class="view-btn">View full specs</button>
+                        <button class="add-btn" data-name="EdaCore Arceus" data-price="3499">Add to cart</button>
+                    </div>
+
+                    <div class="card">
+                        <span class="badge">#3 This week</span>
+                        <div class="card-img">
+                            <img src="images/nova.png" alt="Black gaming PC with bright blue fans">
+                        </div>
+                        <h2>EdaCore Nova</h2>
+                        <p class="price">£1,399</p>
+                        <div class="spec"><span>CPU</span><span>Core Ultra 5</span></div>
+                        <div class="spec"><span>GPU</span><span>RTX 5060 Ti</span></div>
+                        <div class="spec"><span>RAM</span><span>32GB</span></div>
+                        <div class="spec"><span>Storage</span><span>1TB</span></div>
+                        <ul class="full-specs">
+                            <li><span>Processor</span><span>Intel Core Ultra 5 245K</span></li>
+                            <li><span>Graphics</span><span>GeForce RTX 5060 Ti 16GB</span></li>
+                            <li><span>Memory</span><span>32GB DDR5-6000</span></li>
+                            <li><span>Storage</span><span>1TB NVMe SSD</span></li>
+                            <li><span>Motherboard</span><span>MSI MAG B860 Tomahawk WiFi</span></li>
+                            <li><span>OS</span><span>Windows 11 Home or Pro</span></li>
+                            <li><span>Warranty</span><span>2 years</span></li>
+                        </ul>
+                        <button class="view-btn">View full specs</button>
+                        <button class="add-btn" data-name="EdaCore Nova" data-price="1399">Add to cart</button>
+                    </div>
+
+                    <div class="card">
+                        <span class="badge">#4 This week</span>
+                        <div class="card-img">
+                            <img src="images/pulse.jpg" alt="Black compact gaming PC with cyan fans">
+                        </div>
+                        <h2>EdaCore Pulse</h2>
+                        <p class="price">£999</p>
+                        <div class="spec"><span>CPU</span><span>Core i5</span></div>
+                        <div class="spec"><span>GPU</span><span>RTX 5060</span></div>
+                        <div class="spec"><span>RAM</span><span>16GB</span></div>
+                        <div class="spec"><span>Storage</span><span>1TB</span></div>
+                        <ul class="full-specs">
+                            <li><span>Processor</span><span>Intel Core i5-14400F</span></li>
+                            <li><span>Graphics</span><span>GeForce RTX 5060 8GB</span></li>
+                            <li><span>Memory</span><span>16GB DDR5-5600</span></li>
+                            <li><span>Storage</span><span>1TB NVMe SSD</span></li>
+                            <li><span>Motherboard</span><span>MSI PRO B760M-A</span></li>
+                            <li><span>OS</span><span>Windows 11 Home or Pro</span></li>
+                            <li><span>Warranty</span><span>2 years</span></li>
+                        </ul>
+                        <button class="view-btn">View full specs</button>
+                        <button class="add-btn" data-name="EdaCore Pulse" data-price="999">Add to cart</button>
+                    </div>
+
+                </div>
+            </section>
+
+        </div>
+
+        <section class="section trend-more">
+            <div class="section-head">
+                <div>
+                    <p class="label">MORE TRENDING</p>
+                    <h2>Trending by category</h2>
+                </div>
+                <div class="filters" id="trendFilters">
+                    <button class="active" data-go="all">All</button>
+                    <button data-go="trend-gaming">Gaming</button>
+                    <button data-go="trend-creator">Creator</button>
+                    <button data-go="trend-office">Office</button>
+                </div>
+            </div>
+
+            <div id="trendSections"></div>
+        </section>
+    </main>
+
+    
+    <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-box">
+            <button id="modal-close" class="modal-close" aria-label="Close">&times;</button>
+            <div class="modal-img">
+                <img id="modal-img" src="" alt="">
+            </div>
+            <div class="modal-info">
+                <h2 id="modal-title"></h2>
+                <p id="modal-price" class="price"></p>
+                <ul id="modal-specs"></ul>
+                <button id="modal-add" class="btn btn-dark" style="width:100%;margin-top:20px">Add to cart</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+  <div>
+    <a href="index.html" class="logo light"><span>Eda</span> Core</a>
+    <p>Built with precision. Made for your passion. Every PC is carefully assembled, thoroughly tested, ready to power your next big thing and delivered in timeframe.</p>
+  </div>
+  <div><small>SHOP</small><a href="prebuilt.html">Pre-Built PCs</a><a href="workstation.html">Build it yourself</a><a href="cart.html">Cart</a><a href="login.html">My account</a></div>
+  <div><small>COMPANY</small><a href="howitworks.html">How it works</a><a href="contact.html">Contact</a></div>
+  <div><small>STATUS</small><p>Workshop online · orders dispatching</p></div>
+  <p class="copy">© 2026 EDACORE TECH LTD. <span>Privacy &amp; legal</span> <span>PRICES IN GBP INC. VAT</span></p>
+</footer>
+
+</div>
+
+    <script src="cart.js"></script>
+    <script src="auth.js"></script>
+    <script src="data.js"></script>
+    <script src="trending.js"></script>
+</body>
+</html>

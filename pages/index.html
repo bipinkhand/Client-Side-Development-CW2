@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EdaCore Tech</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<video class="site-bg-video" src="images/video.mp4" autoplay muted loop playsinline></video>
+<div class="site-bg-shade"></div>
+<div class="container">
+   
+
+<header class="nav">
+  <a href="index.html" class="logo"><span>Eda</span> Core</a>
+  <nav id="menu">
+    <a href="workstation.html">Workstation</a>
+    <a href="recommended.html">Recommended</a>
+    <a href="trending.html">Trending</a>
+    <a href="howitworks.html">How it works</a>
+    <a href="contact.html">Contact Us</a>
+  </nav>
+  <div class="nav-right">
+    <a class="cart" href="cart.html" aria-label="Cart">🛒 <span id="cartCount">0</span></a>
+    <a class="btn btn-outline small" id="loginBtn" href="login.html">Log In</a>
+    <!-- ===== SMALL MENU (no JavaScript) ===== -->
+    <input type="checkbox" id="menuToggle" class="menu-toggle" hidden>
+    <label for="menuToggle" class="menu-btn">Menu <span class="menu-icon">☰</span></label>
+    <label for="menuToggle" class="menu-outside" aria-hidden="true"></label>
+    <div class="site-menu">
+      <div class="menu-col">
+        <small>SHOP</small>
+        <a href="index.html" class="current">Home</a>
+        <a href="prebuilt.html">Pre Built</a>
+        <a href="workstation.html">Workstation</a>
+        <a href="recommended.html">Recommended</a>
+        <a href="trending.html">Trending</a>
+      </div>
+      <div class="menu-col">
+        <small>COMPANY</small>
+        <a href="howitworks.html">How it works</a>
+        <a href="contact.html">Contact Us</a>
+        <small>ACCOUNT</small>
+        <a href="cart.html">Cart</a>
+        <a href="login.html">Log In / My account</a>
+      </div>
+    </div>
+    <!-- ===== END SMALL MENU ===== -->
+    <button class="burger" id="burger" aria-label="Menu" aria-controls="menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-text">
+    <p class="tag">Established. 2026</p>
+    <h1>Get Your<br>Perfect<br>PC Today!</h1>
+    <p class="muted">Choose from our prebuilt selection or build your own pc by part by part with a live price as you go.</p>
+    <div class="btn-row">
+      <a href="prebuilt.html" class="btn btn-dark">Pre Built</a>
+      <a href="workstation.html" class="btn btn-outline">Build it yourself</a>
+    </div>
+  </div>
+
+  <div class="hero-info">
+    <h4>Pre Built</h4>
+    <p>Computers that are already assembled and configured by our technicians, rather than building one's own computer from scratch.</p>
+    <h4>Build it yourself</h4>
+    <p>The main advantages of building your own computer are flexibility and customisation. You have full control over each component.</p>
+  </div>
+</section>
+
+<section class="section" id="recommended">
+  <div class="section-head">
+    <div>
+      <p class="label">01 / RECOMMENDED</p>
+      <h2>Hand picked builds</h2>
+    </div>
+    <a href="recommended.html" class="btn btn-outline small">View all recommended →</a>
+  </div>
+  <div class="grid-3" id="buildsGrid"></div>
+</section>
+
+
+<section class="section" id="trending">
+  <p class="label">02 / TRENDING</p>
+  <h2>Top picks of this month</h2>
+  <div class="trending">
+    <div class="top-parts">
+      <p class="label light">TOP PARTS THIS WEEK</p>
+      <ol id="partsList"></ol>
+      <a href="workstation.html" class="btn btn-green small">Use this part to built your own pc. </a>
+    </div>
+    <div class="grid-2" id="trendGrid"></div>
+  </div>
+</section>
+
+<section class="section" id="how">
+  <div class="section-head" style="border:0;margin-bottom:0;padding-bottom:0">
+    <div>
+      <p class="label">03 / PROCESS</p>
+      <h2>How it works</h2>
+    </div>
+    <a href="howitworks.html" class="btn btn-outline small">See the full process →</a>
+  </div>
+  <p class="intro">Four simple steps from your idea to a PC you'll love, with our builders helping you at every stage.</p>
+  <div class="steps">
+    <div class="step">
+      <div class="step-img"><img src="images/step1.jpg" alt="Gaming PC parts laid out for planning a build"></div>
+      <span class="num">01</span>
+      <h2>Choose or build</h2>
+      <p>Pick one of our ready-made PCs or design your own from scratch. Tell us what you play, make or stream and we'll help you choose the right parts for your budget.</p>
+    </div>
+    <div class="step">
+      <div class="step-img"><img src="images/step2.jpg" alt="Technician assembling a computer"></div>
+      <span class="num">02</span>
+      <h2>We assemble it</h2>
+      <p>Our builders fit every part by hand, tidy the cables and tune the settings, so your PC looks as good as it performs.</p>
+    </div>
+    <div class="step">
+      <div class="step-img"><img src="images/step3.jpg" alt="Computer screen showing performance tests"></div>
+      <span class="num">03</span>
+      <h2>We test it</h2>
+      <p>Every PC goes through a 48-hour stress test with real games and benchmarks, so it stays cool, quiet and stable before it leaves us.</p>
+    </div>
+    <div class="step">
+      <div class="step-img"><img src="images/step4.jpg" alt="Delivery box ready to ship"></div>
+      <span class="num">04</span>
+      <h2>Delivered to you</h2>
+      <p>We pack it securely and deliver it to your door, ready to plug in. Our support team is only a message away if you need a hand.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section contact" id="contact">
+  <div>
+    <p class="label">04 / CONTACT</p>
+    <h2>Talk to a workstation</h2>
+    <p class="muted">Make sure which GPU fits your budget or need a quote for the workstations? Send us a message.</p>
+    <dl>
+      <dt>EMAIL</dt><dd>tech@edacore.com</dd>
+      <dt>WORKSHOP</dt><dd> E1U 1UN, London, United Kingdom</dd>
+      <dt>HOURS</dt><dd>Mon–Fri · 09:00–6:00</dd>
+    </div> 
+  </div>
+  
+  <form id="contactForm" novalidate>
+    <div class="form-row">
+      <label>NAME<input type="text" id="name" required></label>
+      <label>EMAIL<input type="email" id="email" required></label>
+    </div>
+    <label>MESSAGE<textarea id="message" rows="5" required></textarea></label>
+    <button class="btn btn-dark" type="submit">Send message →</button>
+    <p id="formMsg"></p>
+  </form>
+</section>
+
+
+<footer>
+  <div>
+    <a href="index.html" class="logo light"><span>Eda</span> Core</a>
+    <p>Built with precision. Made for your passion. Every PC is carefully assembled, thoroughly tested, ready to power your next big thing and delivered in timeframe.</p>
+  </div>
+  <div><small>SHOP</small><a href="prebuilt.html">Pre Built PCs</a><a href="workstation.html">Build it yourself</a><a href="cart.html">Cart</a><a href="login.html">My account</a></div>
+  <div><small>COMPANY</small><a href="howitworks.html">How it works</a><a href="contact.html">Contact</a></div>
+  <div><small>STATUS</small><p> Workshop online orders dispatching</p></div>
+  <p class="copy">© 2026 EDACORE TECH LTD. <span>Privacy &amp; legal</span> <span>PRICES IN GBP INC. VAT</span></p>
+</footer>
+
+
+</div>
+
+<script src="cart.js"></script>
+<script src="auth.js"></script>
+<script src="data.js"></script>
+<script src="contact.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log In | EdaCore Tech</title>
+  <link rel="icon" href="images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+    
+
+<header class="nav">
+  <a href="index.html" class="logo"><span>Eda</span> Core</a>
+  <nav id="menu">
+    <a href="workstation.html">Workstation</a>
+    <a href="recommended.html">Recommended</a>
+    <a href="trending.html">Trending</a>
+    <a href="howitworks.html">How it works</a>
+    <a href="contact.html">Contact Us</a>
+  </nav> 
+  <div class="nav-right">
+    <a class="cart" href="cart.html" aria-label="Cart">🛒 <span id="cartCount">0</span></a>
+    <a class="btn btn-outline small" id="loginBtn" href="login.html">Log In</a>
+    <!-- ===== SMALL MENU (no JavaScript) ===== -->
+    <input type="checkbox" id="menuToggle" class="menu-toggle" hidden>
+    <label for="menuToggle" class="menu-btn">Menu <span class="menu-icon">☰</span></label>
+    <label for="menuToggle" class="menu-outside" aria-hidden="true"></label>
+
+    <div class="site-menu">
+      <div class="menu-col">
+        <small>SHOP</small>
+        <a href="index.html" class="current">Home</a>
+        <a href="prebuilt.html">Pre Built</a>
+        <a href="workstation.html">Workstation</a>
+        <a href="recommended.html">Recommended</a>
+        <a href="trending.html">Trending</a>
+      </div>
+      <div class="menu-col">
+        <small>COMPANY</small>
+        <a href="howitworks.html">How it works</a>
+        <a href="contact.html">Contact Us</a>
+        <small>ACCOUNT</small>
+        <a href="cart.html">Cart</a>
+        <a href="login.html">Log In / My account</a>
+      </div>
+    </div>
+</header>
+
+<main>
+<section id="login">
+    <div class="auth-card">
+
+        <form id="signin-form" class="auth-form" novalidate>
+            <p class="auth-sub">Please enter your details</p>
+            <h1>Welcome back</h1>
+
+            <div class="field">
+                <label for="signin-email">Email address</label>
+                <input type="email" id="signin-email" placeholder="Email address" autocomplete="email" aria-describedby="signin-email-error">
+                <p class="error" id="signin-email-error"></p>
+            </div>
+            <div class="field">
+                <label for="signin-password">Password</label>
+                <input type="password" id="signin-password" placeholder="Password" autocomplete="current-password" aria-describedby="signin-password-error">
+                <p class="error" id="signin-password-error"></p>
+            </div>
+
+            <div class="auth-row">
+                <label class="remember"><input type="checkbox" id="remember"> Remember me for 30 days</label>
+                <button type="button" id="link-forgot" class="auth-link">Forgot password?</button>
+            </div>
+
+            <button type="submit" class="auth-btn">Sign in</button>
+            <button type="button" id="google-btn" class="google-btn">Sign in with Google</button>
+            <p class="message" id="signin-message" aria-live="polite"></p>
+
+            <p class="auth-switch">Don't have an account? <button type="button" id="link-signup" class="auth-link">Sign up</button></p>
+            <p class="demo-note">Demo only: no real account is created or saved.</p>
+        </form>
+
+    
+        <form id="signup-form" class="auth-form hidden" novalidate>
+            <p class="auth-sub">Join EdaCore today</p>
+            <h1>Create your account</h1>
+
+            <div class="field">
+                <label for="signup-name">Full name</label>
+                <input type="text" id="signup-name" placeholder="Full name" autocomplete="name" aria-describedby="signup-name-error">
+                <p class="error" id="signup-name-error"></p>
+            </div>
+            <div class="field">
+                <label for="signup-email">Email address</label>
+                <input type="email" id="signup-email" placeholder="Email address" autocomplete="email" aria-describedby="signup-email-error">
+                <p class="error" id="signup-email-error"></p>
+            </div>
+            <div class="field">
+                <label for="signup-password">Password</label>
+                <input type="password" id="signup-password" placeholder="Password" autocomplete="new-password" aria-describedby="signup-password-error">
+                <p class="error" id="signup-password-error"></p>
+            </div>
+            <div class="field">
+                <label for="signup-confirm">Confirm password</label>
+                <input type="password" id="signup-confirm" placeholder="Confirm password" autocomplete="new-password" aria-describedby="signup-confirm-error">
+                <p class="error" id="signup-confirm-error"></p>
+            </div>
+
+            <button type="submit" class="auth-btn">Create account</button>
+            <p class="message" id="signup-message" aria-live="polite"></p>
+
+            <p class="auth-switch">Already have an account? <button type="button" id="link-signin" class="auth-link">Sign in</button></p>
+        </form>
+
+        
+        <form id="forgot-form" class="auth-form hidden" novalidate>
+            <p class="auth-sub">No problem, it happens</p>
+            <h1>Reset your password</h1>
+
+            <div class="field">
+                <label for="forgot-email">Email address</label>
+                <input type="email" id="forgot-email" placeholder="Email address" autocomplete="email" aria-describedby="forgot-email-error">
+                <p class="error" id="forgot-email-error"></p>
+            </div>
+
+            <button type="submit" class="auth-btn">Send reset link</button>
+            <p class="message" id="forgot-message" aria-live="polite"></p>
+
+            <p class="auth-switch"><button type="button" id="link-back" class="auth-link">Back to sign in</button></p>
+        </form>
+
+    </div>
+</section>
+</main>
+
+<footer>
+  <div>
+    <a href="index.html" class="logo light"><span>Eda</span> Core</a>
+    <p>Built with precision. Made for your passion. Every PC is carefully assembled, thoroughly tested, ready to power your next big thing and delivered in timeframe.</p>
+  </div>
+  <div><small>SHOP</small><a href="prebuilt.html">Pre-Built PCs</a><a href="workstation.html">Build it yourself</a><a href="cart.html">Cart</a><a href="login.html">My account</a></div>
+  <div><small>COMPANY</small><a href="howitworks.html">How it works</a><a href="contact.html">Contact</a></div>
+  <div><small>STATUS</small><p> Workshop online orders dispatching</p></div>
+  <p class="copy">© 2026 EDACORE TECH LTD. <span>Privacy &amp; legal</span> <span>PRICES IN GBP INC. VAT</span></p>
+</footer>
+
+</div> 
+
+<script src="cart.js"></script>
+<script src="auth.js"></script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="login.js"></script>
+</body>
+</html>
