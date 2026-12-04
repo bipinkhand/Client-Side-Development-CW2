@@ -3351,3 +3351,22 @@ section:has(#cartArea) > h1,
   color: #e6e6e6;
   text-shadow: 0 2px 12px rgba(0, 0, 0, .8);
 }
+
+/* Credit for the background video (footer, last line) */
+.video-credit {
+  grid-column: 1 / -1;
+  margin: 10px 0 0;
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: .05em;
+  color: #8a8a8a;
+}
+.video-credit a {
+  display: inline;          /* footer links are blocks; keep this one in the sentence */
+  margin: 0;
+  padding: 0;
+  font-size: inherit;
+  color: #cfcfcf;
+  text-decoration: underline;
+}
+.video-credit a:hover { color: var(--green); }
