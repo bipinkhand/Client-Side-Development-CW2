@@ -2792,3 +2792,123 @@ footer .logo {
 .nav .site-menu a:hover { color: var(--green); }
 .nav .site-menu a.current { color: #fff; font-weight: 700; }
 .nav .site-menu a.current::before { color: var(--green); }
+/* =========================================================
+   HOW IT WORKS: "Find your PC" quiz (quiz.js)
+   ========================================================= */
+.quiz { padding-top: 0; }
+.quiz h2 {
+  font-size: clamp(28px, 3.5vw, 40px);
+  margin: 6px 0 12px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+.quiz .intro { max-width: 620px; color: var(--muted); margin-bottom: 30px; }
+
+.quiz-box {
+  max-width: 820px;
+  background: #fff;
+  border: 1px solid var(--ink);
+}
+
+/* green bar along the top that fills as you answer */
+.quiz-progress      { height: 6px; background: var(--line); }
+.quiz-progress-fill { width: 0; height: 100%; background: var(--green); transition: width .4s ease; }
+
+.quiz-inner { padding: 36px 40px 40px; animation: quizIn .3s ease; }
+.quiz-count {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: .15em;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.quiz-question { font-size: 26px; margin-bottom: 24px; }
+
+/* the answer buttons, 2 across */
+.quiz-answers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.quiz-answer {
+  padding: 18px 20px;
+  text-align: left;
+  background: #fff;
+  border: 1px solid var(--line);
+  font: 500 16px 'Space Grotesk', sans-serif;
+  color: var(--ink);
+  cursor: pointer;
+  transition: .15s;
+}
+.quiz-answer:hover  { border-color: var(--ink); transform: translateY(-2px); }
+.quiz-answer.picked { background: var(--ink); border-color: var(--ink); color: var(--green); }
+.quiz-answer:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+
+.quiz-back {
+  margin-top: 22px;
+  padding: 0;
+  background: none;
+  border: 0;
+  font: 14px 'Space Grotesk', sans-serif;
+  color: var(--muted);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.quiz-back:hover { color: var(--ink); }
+
+/* result */
+.quiz-result-title  { font-size: clamp(32px, 4vw, 44px); margin-bottom: 10px; }
+.quiz-result-text   { color: var(--muted); max-width: 560px; }
+.quiz-result-budget {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 6px 12px;
+  background: var(--green);
+  font-size: 14px;
+}
+
+@keyframes quizIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 700px) {
+  .quiz-inner   { padding: 26px 22px 28px; }
+  .quiz-answers { grid-template-columns: 1fr; }
+  .quiz-question { font-size: 22px; }
+}
+/* HOW IT WORKS quiz: "What we'd put in it" list in the result */
+.quiz-spec {
+  margin: 26px 0 6px;
+  padding: 18px 20px 8px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  max-width: 620px;
+}
+.quiz-spec-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+}
+.quiz-spec-row span:first-child {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding-top: 3px;
+  white-space: nowrap;
+}
+.quiz-spec-row span:last-child { text-align: right; font-weight: 500; }
+
+/* Quiz title text sits on the background video, so make it white
+   like the other headings on the How it works page */
+.quiz > .label,
+.quiz > h2 {
+  color: #fff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, .6);
+}
+.quiz > .intro {
+  color: #e6e6e6;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, .6);
+}
