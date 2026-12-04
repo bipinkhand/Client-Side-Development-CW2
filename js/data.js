@@ -1,47 +1,47 @@
 var pcs = [
   //OFFICE
-  { name:"EdaCore ExpertBook", price:449, tag:"OFFICE", desc:"Email, browsing and documents on a budget.", img:"../images/expertbook.jpg", light:true,
+  { name:"EdaCore ExpertBook", price:449, tag:"OFFICE", desc:"Email, browsing and documents on a budget.", img:"../images/expertbook.webp", light:true,
     cpu:"Core i3-14100", gpu:"Integrated Intel UHD 730", ram:"8GB DDR4-3200", storage:"256GB NVMe", mobo:"MSI PRO H610M-E DDR4" },
 
-  { name:"EdaCore Surface", price:549, tag:"OFFICE", desc:"Reliable all-rounder for daily work.", img:"../images/surface.jpg", light:true,
+  { name:"EdaCore Surface", price:549, tag:"OFFICE", desc:"Reliable all-rounder for daily work.", img:"../images/surface.webp", light:true,
     cpu:"Ryzen 5 5600G", gpu:"Integrated Radeon", ram:"16GB DDR4-3200", storage:"512GB NVMe", mobo:"MSI B550M PRO-VDH WiFi" },
 
-  { name:"EdaCore Office Lite", price:649, tag:"OFFICE", desc:"Everyday basics, done right.", img:"../images/officelite.jpg", light:true,
+  { name:"EdaCore Office Lite", price:649, tag:"OFFICE", desc:"Everyday basics, done right.", img:"../images/officelite.webp", light:true,
     cpu:"Ryzen 5 7600", gpu:"Integrated Radeon", ram:"16GB DDR5-5600", storage:"1TB NVMe", mobo:"MSI B650 Tomahawk" },
 
-  { name:"EdaCore ZenBook", price:749, tag:"OFFICE", desc:"Fast multitasking with plenty of tabs open.", img:"../images/zenbook.jpg", light:true,
+  { name:"EdaCore ZenBook", price:749, tag:"OFFICE", desc:"Fast multitasking with plenty of tabs open.", img:"../images/zenbook.webp", light:true,
     cpu:"Core i5-14400", gpu:"Integrated Intel UHD 730", ram:"16GB DDR5-5600", storage:"512GB NVMe", mobo:"MSI PRO B760M-A" },
 
-  { name:"EdaCore Swift Pro", price:849, tag:"OFFICE", desc:"Strong integrated graphics, no extra card needed.", img:"../images/swiftpro.jpg", light:true,
+  { name:"EdaCore Swift Pro", price:849, tag:"OFFICE", desc:"Strong integrated graphics, no extra card needed.", img:"../images/swiftpro.webp", light:true,
     cpu:"Ryzen 7 8700G", gpu:"Integrated Radeon 780M", ram:"32GB DDR5-5600", storage:"1TB NVMe", mobo:"ASUS Prime B650M-A WiFi" },
 
-  { name:"EdaCore FrameDesk", price:999, tag:"OFFICE", desc:"Built for teams, easy to manage and support.", img:"../images/framedesk.jpg", light:true,
+  { name:"EdaCore FrameDesk", price:999, tag:"OFFICE", desc:"Built for teams, easy to manage and support.", img:"../images/framedesk.webp", light:true,
     cpu:"Core i5-14500", gpu:"Integrated Intel UHD 770", ram:"16GB DDR5-5600", storage:"1TB NVMe", mobo:"ASUS Pro B760M-CT-CSM" },
 
-  { name:"EdaCore Business Pro", price:1199, tag:"OFFICE", desc:"Power for spreadsheets, calls and heavy multitasking.", img:"../images/businesspro.png", light:true,
+  { name:"EdaCore Business Pro", price:1199, tag:"OFFICE", desc:"Power for spreadsheets, calls and heavy multitasking.", img:"../images/businesspro.webp", light:true,
     cpu:"Core i7-14700", gpu:"Integrated Intel UHD 770", ram:"32GB DDR5-5600", storage:"1TB NVMe", mobo:"Gigabyte B760M DS3H" },
 
-  { name:"EdaCore Jumpluff", price:2999, tag:"OFFICE", desc:"Top-tier power for professional workloads.", img:"../images/jumpluff.jpg", light:false,
+  { name:"EdaCore Jumpluff", price:2999, tag:"OFFICE", desc:"Top-tier power for professional workloads.", img:"../images/jumpluff.webp", light:false,
     cpu:"Ryzen 9 9950X", gpu:"GeForce RTX 5070 12GB", ram:"64GB DDR5-6000", storage:"2TB NVMe", mobo:"ASUS ProArt X870E-Creator WiFi" },
 
 
   //GAMING 
-  { name:"EdaCore Spark", price:799, tag:"GAMING", desc:"1080p esports, ready out of the box.", img:"../images/spark.jpg", light:false,
+  { name:"EdaCore Spark", price:799, tag:"GAMING", desc:"1080p esports, ready out of the box.", img:"../images/spark.webp", light:false,
     cpu:"Ryzen 5 5500", gpu:"GeForce RTX 5050 8GB", ram:"16GB DDR4-3200", storage:"512GB NVMe", mobo:"MSI B550 Gaming Plus" },
 
-  { name:"EdaCore Pulse", price:999, tag:"GAMING", desc:"Smooth 1080p at high settings.", img:"../images/pulse.jpg", light:false,
+  { name:"EdaCore Pulse", price:999, tag:"GAMING", desc:"Smooth 1080p at high settings.", img:"../images/pulse.webp", light:false,
     cpu:"Core i5-14400F", gpu:"GeForce RTX 5060 8GB", ram:"16GB DDR5-5600", storage:"1TB NVMe", mobo:"MSI PRO B760M-A" },
 
-  { name:"EdaCore Vortex", price:1199, tag:"GAMING", desc:"The sweet spot for 1080p to 1440p.", img:"../images/vortex.png", light:false,
+  { name:"EdaCore Vortex", price:1199, tag:"GAMING", desc:"The sweet spot for 1080p to 1440p.", img:"../images/vortex.webp", light:false,
     cpu:"Ryzen 5 7600", gpu:"GeForce RTX 5060 Ti 16GB", ram:"16GB DDR5-5600", storage:"1TB NVMe", mobo:"MSI MAG B650M Mortar WiFi" },
 
-  { name:"EdaCore Nova", price:1399, tag:"GAMING", desc:"Next-gen platform built for 1440p.", img:"../images/nova.png", light:false,
+  { name:"EdaCore Nova", price:1399, tag:"GAMING", desc:"Next-gen platform built for 1440p.", img:"../images/nova.webp", light:false,
     cpu:"Core Ultra 5 245K", gpu:"GeForce RTX 5060 Ti 16GB", ram:"32GB DDR5-6000", storage:"1TB NVMe", mobo:"MSI MAG B860 Tomahawk WiFi" },
 
-  { name:"EdaCore Titan", price:1599, tag:"GAMING", desc:"1440p high settings, no compromise.", img:"../images/titan.jpg", light:false,
+  { name:"EdaCore Titan", price:1599, tag:"GAMING", desc:"1440p high settings, no compromise.", img:"../images/titan.webp", light:false,
     cpu:"Ryzen 7 7700", gpu:"GeForce RTX 5070 12GB", ram:"32GB DDR5-6000", storage:"1TB NVMe", mobo:"MSI B650 Tomahawk" },
 
-  { name:"EdaCore Phantom", price:1799, tag:"GAMING", desc:"Play, stream and create at once.", img:"../images/phantom.png", light:false,
+  { name:"EdaCore Phantom", price:1799, tag:"GAMING", desc:"Play, stream and create at once.", img:"../images/phantom.webp", light:false,
     cpu:"Core i7-14700K", gpu:"GeForce RTX 5070 12GB", ram:"32GB DDR5-6000", storage:"2TB NVMe", mobo:"ASUS TUF Gaming Z790-Plus WiFi" },
 
   { name:"EdaCore Infernape", price:2199, tag:"GAMING", desc:"High-fps 1440p with ray tracing.", img:"../images/infernape.png", light:false,
@@ -50,44 +50,44 @@ var pcs = [
   { name:"EdaCore Apex", price:2799, tag:"GAMING", desc:"4K gaming without breaking a sweat.", img:"../images/apex.png", light:false,
     cpu:"Core Ultra 7 265K", gpu:"GeForce RTX 5080 16GB", ram:"32GB DDR5-6400", storage:"2TB NVMe", mobo:"ASUS ROG Strix Z890-E Gaming WiFi" },
 
-  { name:"EdaCore Arceus", price:3499, tag:"GAMING", desc:"4K gaming plus serious creator power.", img:"../images/arceus.jpg", light:false,
+  { name:"EdaCore Arceus", price:3499, tag:"GAMING", desc:"4K gaming plus serious creator power.", img:"../images/arceus.webp", light:false,
     cpu:"Ryzen 9 9900X", gpu:"GeForce RTX 5080 16GB", ram:"64GB DDR5-6000", storage:"2TB NVMe", mobo:"ASUS ROG Strix X870E-E Gaming WiFi" },
 
-  { name:"EdaCore Slakoth", price:4999, tag:"GAMING", desc:"Maxed-out 4K and ray tracing, no limits.", img:"../images/slakoth.jpg", light:false,
+  { name:"EdaCore Slakoth", price:4999, tag:"GAMING", desc:"Maxed-out 4K and ray tracing, no limits.", img:"../images/slakoth.webp", light:false,
     cpu:"Ryzen 9 9950X3D", gpu:"GeForce RTX 5090 32GB", ram:"64GB DDR5-6400", storage:"4TB NVMe", mobo:"ASUS ROG Crosshair X870E Hero" },
 
   // CREATOR 
-  { name:"EdaCore ProCreate Audio", price:999, tag:"CREATOR", desc:"Quiet and fast for music production.", img:"../images/procreateaudio.jpg", light:true,
+  { name:"EdaCore ProCreate Audio", price:999, tag:"CREATOR", desc:"Quiet and fast for music production.", img:"../images/procreateaudio.webp", light:true,
     cpu:"Ryzen 7 7700", gpu:"Integrated Radeon", ram:"32GB DDR5-5600", storage:"2TB NVMe", mobo:"ASUS Prime B650M-A WiFi" },
 
-  { name:"EdaCore ProArt", price:1099, tag:"CREATOR", desc:"Your first step into editing and design.", img:"../images/proart.jpg", light:false,
+  { name:"EdaCore ProArt", price:1099, tag:"CREATOR", desc:"Your first step into editing and design.", img:"../images/proart.webp", light:false,
     cpu:"Ryzen 5 7600", gpu:"GeForce RTX 5050 8GB", ram:"32GB DDR5-5600", storage:"1TB NVMe", mobo:"MSI PRO B650M-A WiFi" },
 
-  { name:"EdaCore Workplace", price:1299, tag:"CREATOR", desc:"Fast RAW editing and batch exports.", img:"../images/workplace.jpg", light:false,
+  { name:"EdaCore Workplace", price:1299, tag:"CREATOR", desc:"Fast RAW editing and batch exports.", img:"../images/workplace.webp", light:false,
     cpu:"Core i5-14600K", gpu:"GeForce RTX 5060 8GB", ram:"32GB DDR5-5600", storage:"1TB NVMe", mobo:"MSI PRO Z790-P WiFi" },
 
-  { name:"EdaCore Creator Studio", price:1499, tag:"CREATOR", desc:"Photo, video and design work made smooth.", img:"../images/creator.jpg", light:false,
+  { name:"EdaCore Creator Studio", price:1499, tag:"CREATOR", desc:"Photo, video and design work made smooth.", img:"../images/creator.webp", light:false,
     cpu:"Ryzen 7 7700", gpu:"GeForce RTX 5050 8GB", ram:"32GB DDR5-6000", storage:"1TB NVMe", mobo:"MSI B650 Tomahawk" },
 
-  { name:"EdaCore Stream", price:1699, tag:"CREATOR", desc:"Play, stream and record without lag.", img:"../images/stream.jpg", light:false,
+  { name:"EdaCore Stream", price:1699, tag:"CREATOR", desc:"Play, stream and record without lag.", img:"../images/stream.webp", light:false,
     cpu:"Ryzen 7 7700X", gpu:"GeForce RTX 5060 Ti 16GB", ram:"32GB DDR5-6000", storage:"2TB NVMe", mobo:"ASUS TUF Gaming B650-Plus WiFi" },
 
-  { name:"EdaCore ProCreate", price:1899, tag:"CREATOR", desc:"Smooth 4K timelines and quick renders.", img:"../images/procreate.jpg", light:false,
+  { name:"EdaCore ProCreate", price:1899, tag:"CREATOR", desc:"Smooth 4K timelines and quick renders.", img:"../images/procreate.webp", light:false,
     cpu:"Core i7-14700K", gpu:"GeForce RTX 5070 12GB", ram:"64GB DDR5-5600", storage:"2TB NVMe", mobo:"ASUS ProArt Z790-Creator WiFi" },
 
   { name:"EdaCore Hitmonchan", price:1999, tag:"CREATOR", desc:"Rendering, CAD and large projects.", img:"../images/hitmonchan.jpg", light:false,
     cpu:"Ryzen 9 7900", gpu:"GeForce RTX 5060 Ti 16GB", ram:"64GB DDR5-5600", storage:"2TB NVMe", mobo:"ASUS ProArt B650-Creator" },
 
-  { name:"EdaCore Cerelac", price:2199, tag:"CREATOR", desc:"Modeling, animation and GPU rendering.", img:"../images/cerelac.jpg", light:false,
+  { name:"EdaCore Cerelac", price:2199, tag:"CREATOR", desc:"Modeling, animation and GPU rendering.", img:"../images/cerelac.webp", light:false,
     cpu:"Ryzen 9 7900X", gpu:"GeForce RTX 5070 Ti 16GB", ram:"64GB DDR5-6000", storage:"2TB NVMe", mobo:"ASUS ProArt B650-Creator" },
 
-  { name:"EdaCore Snorlax", price:2699, tag:"CREATOR", desc:"Pro-grade power for demanding projects.", img:"../images/snorlax.jpg", light:false,
+  { name:"EdaCore Snorlax", price:2699, tag:"CREATOR", desc:"Pro-grade power for demanding projects.", img:"../images/snorlax.webp", light:false,
     cpu:"Core Ultra 9 285K", gpu:"GeForce RTX 5080 16GB", ram:"64GB DDR5-6400", storage:"2TB NVMe", mobo:"ASUS ProArt Z890-Creator WiFi" },
 
-  { name:"EdaCore Articuno", price:3499, tag:"CREATOR", desc:"Heavy 8K edits and big scenes, handled.", img:"../images/articuno.jpg", light:false,
+  { name:"EdaCore Articuno", price:3499, tag:"CREATOR", desc:"Heavy 8K edits and big scenes, handled.", img:"../images/articuno.webp", light:false,
     cpu:"Ryzen 9 9950X", gpu:"GeForce RTX 5080 16GB", ram:"96GB DDR5-6000", storage:"4TB NVMe", mobo:"ASUS ProArt X870E-Creator WiFi" },
 
-  { name:"EdaCore ArkBok", price:4999, tag:"CREATOR", desc:"The ultimate creative machine.", img:"../images/arkbok.jpg", light:false,
+  { name:"EdaCore ArkBok", price:4999, tag:"CREATOR", desc:"The ultimate creative machine.", img:"../images/arkbok.webp", light:false,
     cpu:"Ryzen 9 9950X3D", gpu:"GeForce RTX 5090 32GB", ram:"128GB DDR5-5600", storage:"4TB NVMe", mobo:"ASUS ProArt X870E-Creator WiFi" }
 ]; 
 
@@ -129,7 +129,7 @@ var sectionPictures = {
 };
 function pictureOf(pc){
   var img = (pc.img || "").trim();
-  // If you only typed a file name (e.g. "pulse.jpg"), look for it in images/
+  // If you only typed a file name (e.g. "pulse.webp"), look for it in images/
   if (img && !img.includes("/")) img = "../images/" + img;
   return img || sectionPictures[pc.tag] || "";
 }

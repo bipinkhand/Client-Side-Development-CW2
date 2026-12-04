@@ -2912,3 +2912,379 @@ footer .logo {
   color: #e6e6e6;
   text-shadow: 0 2px 12px rgba(0, 0, 0, .6);
 }
+
+/* =========================================================
+   READABILITY FIXES - text that sits right on the dark video
+   (these sections had dark text on the dark background)
+   ========================================================= */
+
+/* Home page: "Top picks of this month" and the contact section */
+#trending > h2,
+.contact#contact h2 {
+  color: #fff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, .6);
+}
+.contact#contact .muted,
+.contact#contact dd {
+  color: #e6e6e6;
+}
+.contact#contact dt { color: #aaa; }
+
+/* Workstation page: "Processor" title and the Back button */
+.cat-head h2 {
+  color: #fff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, .6);
+}
+.next-row .btn-outline {
+  color: #fff;
+  border-color: #fff;
+  background: transparent;
+}
+.next-row .btn-outline:hover {
+  background: #fff;
+  color: var(--ink);
+}
+
+/* Workstation page: the part tabs bar matches the dark header */
+.tabs {
+  background: rgba(10, 10, 10, .75);
+  border-bottom-color: rgba(255, 255, 255, .15);
+}
+.tabs button {
+  background: rgba(255, 255, 255, .06);
+  border-color: rgba(255, 255, 255, .2);
+  color: #ddd;
+}
+.tabs button:hover       { border-color: #fff; color: #fff; }
+.tabs button small       { color: #999; }
+.tabs button.active      { background: var(--green); border-color: var(--green); color: var(--ink); }
+.tabs button.active small { color: #333; }
+.tabs button.done::after { color: var(--green); }
+.tabs button.active.done::after { color: var(--ink); }
+
+/* Cart page: "Your order" title and the empty-cart message */
+section:has(#cartArea) > h1,
+.cart-empty p {
+  color: #fff;
+}
+.cart-empty {
+  border-color: rgba(255, 255, 255, .25);
+}
+.cart-empty .btn-outline {
+  color: #fff;
+  border-color: #fff;
+  background: transparent;
+}
+.cart-empty .btn-outline:hover {
+  background: #fff;
+  color: var(--ink);
+}
+
+/* How it works: no big empty box while steps are still hidden.
+   Each step is its own card, so new steps appear next to it. */
+.steps:has(.step-img) {
+  border: 0;
+  gap: 12px;
+  background: transparent;
+}
+.step:has(.step-img) {
+  border: 1px solid #222;
+}
+
+/* Card spec labels (CPU, GPU, RAM...) slightly darker so they're readable */
+.specs small { color: #888; }
+.cart-empty .btn-dark {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--ink);
+}
+
+/* =========================================================
+   DARK PANELS - replaces the white boxes so they blend with
+   the background video. Same look as the black build summary:
+   near-black glass, white text, green highlights.
+   Change the colours in one place here:
+   ========================================================= */
+:root {
+  --panel:       rgba(14, 14, 18, .82);   /* box background */
+  --panel-hover: rgba(22, 22, 28, .9);
+  --panel-line:  rgba(255, 255, 255, .12); /* box borders and dividers */
+  --panel-text:  #f2f2f2;
+  --panel-muted: #9a9a9a;
+}
+
+/* ----- PC cards (home, pre-built, recommended, trending) ----- */
+.card,
+.cards .card {
+  background: var(--panel);
+  border: 1px solid var(--panel-line);
+  color: var(--panel-text);
+  backdrop-filter: blur(6px);
+}
+.card:hover {
+  border-color: var(--green);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .5);
+}
+.card-desc            { color: var(--panel-muted); }
+.specs                { border-top-color: var(--panel-line); }
+.specs small          { color: #8a8a8a; }
+.badge {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--ink);
+  font-weight: 700;
+}
+.card .btn-outline {
+  color: #fff;
+  border-color: rgba(255, 255, 255, .5);
+}
+.card .btn-outline:hover {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--ink);
+}
+
+/* trending page top 4 cards */
+.card-img             { background: radial-gradient(circle at 50% 40%, #2a2a33, #0c0c10 75%); }
+#trending .cards .card h2 { color: #fff; }
+.spec                 { border-top-color: var(--panel-line); color: var(--panel-muted); }
+.spec span:last-child { color: var(--panel-text); }
+.view-btn {
+  color: #fff;
+  border-color: rgba(255, 255, 255, .5);
+}
+.view-btn:hover,
+.view-btn:focus {
+  background: #fff;
+  color: var(--ink);
+}
+.cards .add-btn {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--ink);
+}
+.cards .add-btn:hover,
+.cards .add-btn:focus { background: #d8ff4d; }
+
+/* trending page facts (5 days / 48 hrs / 2 years) */
+.fact {
+  background: var(--panel);
+  border: 1px solid var(--panel-line);
+  border-left: 4px solid var(--green);
+}
+.fact strong { color: #fff; }
+.fact span   { color: var(--panel-muted); }
+
+/* filter buttons (All / Gaming / Creator / Office) */
+.filters {
+  background: var(--panel);
+  border-color: var(--panel-line);
+}
+.filters button {
+  background: transparent;
+  color: #ddd;
+}
+.filters button:hover  { background: rgba(255, 255, 255, .08); color: #fff; }
+.filters button.active { background: var(--green); color: var(--ink); }
+
+/* ----- Workstation page ----- */
+.option {
+  background: var(--panel);
+  border: 1px solid var(--panel-line);
+  color: var(--panel-text);
+}
+.option:hover    { border-color: rgba(255, 255, 255, .45); background: var(--panel-hover); }
+.option.selected { border: 2px solid var(--green); }
+.check           { border-color: rgba(255, 255, 255, .35); }
+.option.selected .check {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--ink);
+}
+.brand { color: var(--panel-muted); }
+.chip {
+  background: rgba(255, 255, 255, .06);
+  border-color: var(--panel-line);
+  color: #cfcfcf;
+}
+.chip.trend {
+  background: transparent;
+  border-color: var(--green);
+  color: var(--green);
+}
+.chip.warn { border-color: #ff6b6b; color: #ff6b6b; }
+
+.summary {
+  background: var(--panel);
+  border-color: var(--panel-line);
+  backdrop-filter: blur(6px);
+}
+.sum-row                          { border-bottom-color: var(--panel-line); }
+.sum-row span:nth-child(2)        { color: #8a8a8a; }
+.sum-row.filled span:nth-child(2),
+.sum-row.filled span:last-child   { color: #fff; }
+
+/* part tabs: no scrollbar, tabs wrap onto a second line if needed */
+.tabs {
+  top: 0;                 /* the header scrolls away, so stick to the very top */
+  flex-wrap: wrap;
+  overflow: visible;
+  backdrop-filter: blur(6px);
+}
+@media (max-width: 700px) {
+  .tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 12px 20px;
+    scrollbar-width: none;          /* Firefox */
+  }
+  .tabs::-webkit-scrollbar { display: none; }   /* Chrome, Edge */
+}
+
+/* ----- How it works quiz ----- */
+.quiz-box {
+  background: var(--panel);
+  border: 1px solid var(--panel-line);
+  color: var(--panel-text);
+  backdrop-filter: blur(6px);
+}
+.quiz-progress     { background: rgba(255, 255, 255, .1); }
+.quiz-count        { color: var(--panel-muted); }
+.quiz-question     { color: #fff; }
+.quiz-answer {
+  background: rgba(255, 255, 255, .04);
+  border-color: var(--panel-line);
+  color: var(--panel-text);
+}
+.quiz-answer:hover  { border-color: var(--green); background: rgba(198, 255, 0, .06); }
+.quiz-answer.picked { background: var(--green); border-color: var(--green); color: var(--ink); }
+.quiz-back          { color: var(--panel-muted); }
+.quiz-back:hover    { color: #fff; }
+.quiz-result-title  { color: #fff; }
+.quiz-result-text   { color: #cfcfcf; }
+.quiz-result-budget { color: var(--ink); }
+.quiz-spec {
+  background: rgba(255, 255, 255, .04);
+  border-color: var(--panel-line);
+}
+.quiz-spec-row                   { border-top-color: var(--panel-line); }
+.quiz-spec-row span:first-child  { color: var(--panel-muted); }
+.quiz-box .btn-outline {
+  color: #fff;
+  border-color: #fff;
+}
+.quiz-box .btn-outline:hover { background: #fff; color: var(--ink); }
+
+/* ----- Cart page ----- */
+.cart-item {
+  background: var(--panel);
+  border-color: var(--panel-line);
+  color: var(--panel-text);
+}
+.cart-item small { color: var(--panel-muted); }
+.qty             { border-color: rgba(255, 255, 255, .4); }
+.qty button      { background: transparent; color: #fff; }
+.qty button:hover { background: var(--green); color: var(--ink); }
+.remove          { color: #ff6b6b; }
+.order-box {
+  background: var(--panel);
+  border-color: var(--panel-line);
+  color: var(--panel-text);
+}
+.order-box .rows div { border-color: var(--panel-line); }
+
+/* ----- Contact page form ----- */
+.ct-form {
+  background: var(--panel);
+  border: 1px solid var(--panel-line);
+  color: var(--panel-text);
+  backdrop-filter: blur(6px);
+}
+.ct-form h2,
+.ct-form label { color: #fff; }
+.ct-sub        { color: var(--panel-muted); }
+.ct-form input,
+.ct-form select,
+.ct-form textarea {
+  background: rgba(255, 255, 255, .05);
+  border-color: rgba(255, 255, 255, .2);
+  color: #fff;
+}
+.ct-form input::placeholder,
+.ct-form textarea::placeholder { color: #777; }
+.ct-form select option         { background: #111; color: #fff; }
+.ct-form input:focus,
+.ct-form select:focus,
+.ct-form textarea:focus        { border-color: var(--green); }
+.ct-form .btn-dark,
+.ct-form button[type="submit"] {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--ink);
+}
+
+/* ----- Home page contact: text only (the form is on the contact page) ----- */
+.contact#contact {
+  grid-template-columns: 1fr;
+  max-width: 640px;
+}
+.contact#contact .btn { margin-top: 30px; justify-self: start; }
+
+/* ----- Buttons on the dark site -----
+   Main buttons are green, outline buttons are white.
+   (The login card and the spec pop-ups are still white,
+   so they keep the original dark buttons.) */
+.btn-dark {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--ink);
+}
+.btn-dark:hover { background: #d8ff4d; color: var(--ink); }
+.btn-outline {
+  color: #fff;
+  border-color: rgba(255, 255, 255, .6);
+}
+.btn-outline:hover {
+  background: #fff;
+  border-color: #fff;
+  color: var(--ink);
+}
+.btn:disabled {
+  opacity: .35;
+}
+.auth-card .btn-dark,
+.modal-box .btn-dark,
+.pcd-box .btn-dark {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+.auth-card .btn-outline,
+.modal-box .btn-outline,
+.pcd-box .btn-outline {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+/* ----- PC pictures -----
+   The .webp pictures have no background (cut out), so show the
+   whole PC on the dark card instead of cropping it. */
+.card .img-box,
+.card .img-box.light {
+  background: radial-gradient(circle at 50% 45%, #2a2a33, #0c0c10 75%);
+}
+.card .img-box img[src$=".webp"] {
+  object-fit: contain !important;   /* data.js sets "cover" inline */
+  box-sizing: border-box;
+  padding: 18px;
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .6));
+}
+.card-img img[src$=".webp"] {
+  padding: 10px;
+  box-sizing: border-box;
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .6));
+}
+.pcd-box img[src$=".webp"],
+.modal-box img[src$=".webp"] {
+  object-fit: contain;
+}
