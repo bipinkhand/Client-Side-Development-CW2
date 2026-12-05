@@ -184,3 +184,49 @@ footer .copy {
   .nav { padding: 14px 20px; }
   footer { grid-template-columns: 1fr; }
 }
+/* ---------- How it works page ---------- */
+.hiw-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:1px;
+  background:var(--line);
+  border:1px solid var(--line);
+}
+
+.hiw-step{
+  background:#fff;
+  color:var(--ink);
+  padding:34px 28px;
+  transition:background .2s;
+}
+.hiw-step:hover{
+  background:#f6f6f6;
+}
+
+.hiw-num{
+  display:block;
+  font-family:'JetBrains Mono',monospace;
+  font-size:42px;
+  font-weight:700;
+  color:#e0e0e0;
+  margin-bottom:22px;
+  line-height:1;
+}
+
+.hiw-step h3{
+  font-size:18px;
+  margin-bottom:10px;
+}
+
+.hiw-step p{
+  font-size:14px;
+  line-height:1.6;
+  color:var(--muted);
+}
+
+@media (max-width:1100px){
+  .hiw-grid{grid-template-columns:repeat(2,1fr);}
+}
+@media (max-width:700px){
+  .hiw-grid{grid-template-columns:1fr;}
+}
