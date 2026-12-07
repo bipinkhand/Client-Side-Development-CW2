@@ -3370,3 +3370,10 @@ section:has(#cartArea) > h1,
   text-decoration: underline;
 }
 .video-credit a:hover { color: var(--green); }
+
+/* Quiz: notes under the result (e.g. extras left out to fit the budget) */
+.quiz-note {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: var(--green);
+}

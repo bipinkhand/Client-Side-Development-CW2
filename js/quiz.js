@@ -1,9 +1,16 @@
 // =====================================================
 //  "FIND YOUR PC" QUIZ  (How it works page)
 //  10 questions, one at a time.
-//  - "points" decide the type of PC: gaming / creator / office
-//  - "spec" fills in the suggested parts shown in the result
-//  To change a question or answer, only edit the list below.
+//
+//  How the result is worked out:
+//  1) "points" from the answers decide the TYPE of PC: gaming / creator / office
+//  2) the BUDGET answer picks the matching ready-made spec from "builds" below,
+//     so the parts always fit the money (parts prices are for December 2026)
+//  3) a few answers (storage, cooling, case, look) fine-tune the spec,
+//     but only if the budget can pay for it
+//
+//  To change a question or answer, edit quizQuestions.
+//  To change the suggested parts or prices, edit builds.
 // =====================================================
 
 var quizQuestions = [
@@ -28,62 +35,62 @@ var quizQuestions = [
     {   // 3
         question: "What screen will you use it with?",
         answers: [
-            { text: "1080p (Full HD)",   points: { office: 1 },             spec: { gpu: "RTX 5060 class – great for 1080p" } },
-            { text: "1440p (2K)",        points: { gaming: 1, creator: 1 }, spec: { gpu: "RTX 5070 class – the 1440p sweet spot" } },
-            { text: "4K",                points: { gaming: 1, creator: 2 }, spec: { gpu: "RTX 5080 class or higher – built for 4K" } },
-            { text: "Not sure yet",      points: {},                        spec: { gpu: "RTX 5060 Ti class – a safe all-rounder" } }
+            { text: "1080p (Full HD)",   points: { office: 1 },             screen: 1 },
+            { text: "1440p (2K)",        points: { gaming: 1, creator: 1 }, screen: 2 },
+            { text: "4K",                points: { gaming: 1, creator: 2 }, screen: 3 },
+            { text: "Not sure yet",      points: {},                        screen: 1 }
         ]
     },
     {   // 4
         question: "How much do you do at once?",
         answers: [
-            { text: "One thing at a time",                     points: { office: 1 },              spec: { ram: "16GB – plenty for everyday use" } },
-            { text: "Lots of tabs, music and chat open",       points: { office: 1, gaming: 1 },   spec: { ram: "32GB – smooth multitasking" } },
-            { text: "Editing or rendering while browsing",     points: { creator: 2 },             spec: { ram: "64GB – for big projects" } },
-            { text: "Gaming + streaming + Discord together",   points: { gaming: 1, creator: 1 },  spec: { ram: "32GB – smooth multitasking" } }
+            { text: "One thing at a time",                     points: { office: 1 } },
+            { text: "Lots of tabs, music and chat open",       points: { office: 1, gaming: 1 } },
+            { text: "Editing or rendering while browsing",     points: { creator: 2 } },
+            { text: "Gaming + streaming + Discord together",   points: { gaming: 1, creator: 1 } }
         ]
     },
     {   // 5
         question: "How much storage do you need?",
         answers: [
-            { text: "Just a few apps and documents",       points: { office: 2 },   spec: { storage: "512GB NVMe SSD" } },
-            { text: "A handful of games or projects",      points: {},              spec: { storage: "1TB NVMe SSD" } },
-            { text: "A big game library",                  points: { gaming: 1 },   spec: { storage: "2TB NVMe SSD" } },
-            { text: "Huge video and photo files",          points: { creator: 2 },  spec: { storage: "4TB NVMe SSD" } }
+            { text: "Just a few apps and documents",       points: { office: 2 },   storage: 1 },
+            { text: "A handful of games or projects",      points: {},              storage: 1 },
+            { text: "A big game library",                  points: { gaming: 1 },   storage: 2 },
+            { text: "Huge video and photo files",          points: { creator: 2 },  storage: 3 }
         ]
     },
     {   // 6
         question: "How quiet does it need to be?",
         answers: [
-            { text: "I don't mind a bit of fan noise",   points: { gaming: 1 },   spec: { cooling: "Tower air cooler – simple and strong" } },
-            { text: "Fairly quiet, please",              points: {},              spec: { cooling: "240mm liquid cooler – cool and quiet" } },
-            { text: "As silent as possible",             points: { creator: 1, office: 1 }, spec: { cooling: "360mm liquid cooler with slow, quiet fans" } }
+            { text: "I don't mind a bit of fan noise",   points: { gaming: 1 },              quiet: 1 },
+            { text: "Fairly quiet, please",              points: {},                         quiet: 2 },
+            { text: "As silent as possible",             points: { creator: 1, office: 1 },  quiet: 3 }
         ]
     },
     {   // 7
         question: "How big can the PC be?",
         answers: [
-            { text: "Small – it sits on my desk",         points: { office: 1 },   spec: { pcCase: "Compact mini tower" } },
-            { text: "Normal size is fine",                points: {},              spec: { pcCase: "Mid tower with good airflow" } },
-            { text: "Big – I want room to upgrade later", points: { gaming: 1, creator: 1 }, spec: { pcCase: "Full tower with space for upgrades" } }
+            { text: "Small – it sits on my desk",         points: { office: 1 },             pcCase: "Compact mini tower" },
+            { text: "Normal size is fine",                points: {},                        pcCase: "Mid tower with good airflow" },
+            { text: "Big – I want room to upgrade later", points: { gaming: 1, creator: 1 }, pcCase: "Full tower with space for upgrades", caseLevel: 2 }
         ]
     },
     {   // 8
         question: "How should it look?",
         answers: [
-            { text: "Plain and simple",        points: { office: 1 },   spec: { style: "Clean, no lighting" } },
-            { text: "A little bit of RGB",     points: {},              spec: { style: "Glass side panel with soft RGB" } },
-            { text: "Full RGB, show it off",   points: { gaming: 1 },   spec: { style: "Glass panels and full RGB fans" } },
-            { text: "All-white build",         points: {},              spec: { style: "All-white parts and case" } }
+            { text: "Plain and simple",        points: { office: 1 },   style: "Clean, no lighting" },
+            { text: "A little bit of RGB",     points: {},              style: "Glass side panel with soft RGB" },
+            { text: "Full RGB, show it off",   points: { gaming: 1 },   style: "Glass panels and full RGB fans", styleLevel: 2 },
+            { text: "All-white build",         points: {},              style: "All-white parts and case",       styleLevel: 2 }
         ]
     },
     {   // 9
         question: "What is your budget?",
         answers: [
-            { text: "Under £800",       points: { office: 1 },             budget: "under £800" },
-            { text: "£800 – £1,500",    points: {},                        budget: "£800 – £1,500" },
-            { text: "£1,500 – £2,500",  points: { gaming: 1, creator: 1 }, budget: "£1,500 – £2,500" },
-            { text: "£2,500 or more",   points: { gaming: 1, creator: 1 }, budget: "£2,500 or more" }
+            { text: "Under £800",       points: { office: 1 },             budget: 1 },
+            { text: "£800 – £1,500",    points: {},                        budget: 2 },
+            { text: "£1,500 – £2,500",  points: { gaming: 1, creator: 1 }, budget: 3 },
+            { text: "£2,500 or more",   points: { gaming: 1, creator: 1 }, budget: 4 }
         ]
     },
     {   // 10
@@ -95,6 +102,90 @@ var quizQuestions = [
     }
 ];
 
+// The budget ranges, shown in the result
+var budgetNames = { 1: "Under £800", 2: "£800 – £1,500", 3: "£1,500 – £2,500", 4: "£2,500 or more" };
+
+// =====================================================
+//  SUGGESTED BUILDS  (UK prices, December 2026)
+//  One build for each type of PC at each budget.
+//  Memory (RAM) prices are very high in 2026, so cheaper builds
+//  use 16GB and only the bigger budgets move up to 32GB or 64GB.
+//  "screen" = the biggest screen the graphics card handles well (1 = 1080p, 2 = 1440p, 3 = 4K)
+// =====================================================
+var builds = {
+    gaming: {
+        1: { price: 750,   screen: 1,
+             cpu: "AMD Ryzen 5 5600 (6 cores)",           gpu: "RTX 5050 8GB – 1080p gaming",
+             ram: "16GB DDR4",                             storage: "1TB NVMe SSD",
+             cooling: "Tower air cooler",                  psu: "650W 80+ Bronze" },
+        2: { price: 1300, screen: 1,
+             cpu: "AMD Ryzen 5 7600X (6 cores)",          gpu: "RTX 5060 Ti 8GB – high-fps 1080p",
+             ram: "16GB DDR5-6000",                        storage: "1TB NVMe SSD",
+             cooling: "Tower air cooler",                  psu: "750W 80+ Gold" },
+        3: { price: 2200, screen: 2,
+             cpu: "AMD Ryzen 7 7700X (8 cores)",          gpu: "RTX 5070 Ti 16GB – the 1440p sweet spot",
+             ram: "32GB DDR5-6000",                        storage: "2TB NVMe SSD",
+             cooling: "240mm liquid cooler",               psu: "850W 80+ Gold" },
+        4: { price: 3300, screen: 3,
+             cpu: "AMD Ryzen 7 9800X3D (best for gaming)", gpu: "RTX 5080 16GB – built for 4K",
+             ram: "32GB DDR5-6000",                        storage: "2TB NVMe SSD",
+             cooling: "360mm liquid cooler",               psu: "1000W 80+ Gold" }
+    },
+    creator: {
+        1: { price: 780,   screen: 1,
+             cpu: "AMD Ryzen 5 5600 (6 cores)",           gpu: "RTX 5050 8GB – light editing",
+             ram: "16GB DDR4",                             storage: "1TB NVMe SSD",
+             cooling: "Tower air cooler",                  psu: "650W 80+ Bronze" },
+        2: { price: 1450, screen: 2,
+             cpu: "AMD Ryzen 7 7700 (8 cores)",           gpu: "RTX 5060 8GB – smooth 1080p and 1440p editing",
+             ram: "32GB DDR5-5600",                        storage: "2TB NVMe SSD",
+             cooling: "Tower air cooler",                  psu: "750W 80+ Gold" },
+        3: { price: 2400, screen: 2,
+             cpu: "AMD Ryzen 9 9900X (12 cores)",         gpu: "RTX 5070 12GB – fast renders",
+             ram: "32GB DDR5-6000",                        storage: "2TB NVMe SSD",
+             cooling: "240mm liquid cooler",               psu: "850W 80+ Gold" },
+        4: { price: 3800, screen: 3,
+             cpu: "AMD Ryzen 9 9950X (16 cores)",         gpu: "RTX 5080 16GB – 4K timelines and 3D",
+             ram: "64GB DDR5-6000",                        storage: "4TB NVMe SSD",
+             cooling: "360mm liquid cooler",               psu: "1000W 80+ Gold" }
+    },
+    office: {
+        1: { price: 550,   screen: 2,
+             cpu: "AMD Ryzen 5 8600G (6 cores)",          gpu: "Built-in Radeon 760M – no extra card needed",
+             ram: "16GB DDR5-5600",                        storage: "512GB NVMe SSD",
+             cooling: "Quiet stock cooler",                psu: "550W 80+ Bronze" },
+        2: { price: 900,   screen: 3,
+             cpu: "Intel Core Ultra 5 245 (14 cores)",    gpu: "Built-in Intel graphics – runs 4K screens",
+             ram: "32GB DDR5-5600",                        storage: "1TB NVMe SSD",
+             cooling: "Quiet tower air cooler",            psu: "550W 80+ Gold" },
+        3: { price: 1600, screen: 3,
+             cpu: "Intel Core Ultra 7 265 (20 cores)",    gpu: "RTX 5050 8GB – extra screens and light 3D",
+             ram: "32GB DDR5-5600",                        storage: "2TB NVMe SSD",
+             cooling: "Quiet tower air cooler",            psu: "650W 80+ Gold" },
+        4: { price: 2600, screen: 3,
+             cpu: "Intel Core Ultra 9 285 (24 cores)",    gpu: "RTX 5060 8GB – multi-screen setups",
+             ram: "64GB DDR5-5600",                        storage: "4TB NVMe SSD",
+             cooling: "240mm liquid cooler – very quiet",  psu: "750W 80+ Gold" }
+    }
+};
+
+// The most each budget can spend (used to check extras still fit)
+var budgetMax = { 1: 800, 2: 1500, 3: 2500, 4: 99999 };
+
+// Roughly what each extra adds to the price (December 2026)
+var extraCost = {
+    storageStep: 110,   // each size up: 1TB -> 2TB -> 4TB
+    liquid240:   70,    // 240mm liquid cooler instead of an air cooler
+    liquid360:   110,   // 360mm liquid cooler instead of an air cooler
+    fullTower:   60,    // full tower instead of a mid tower
+    fancyLook:   60     // full RGB fans or all-white parts
+};
+
+// Storage sizes, smallest to biggest
+var storageSizes = ["512GB NVMe SSD", "1TB NVMe SSD", "2TB NVMe SSD", "4TB NVMe SSD"];
+// storage the user asked for (from question 5)
+var wantedStorage = { 1: "1TB NVMe SSD", 2: "2TB NVMe SSD", 3: "4TB NVMe SSD" };
+
 // What each type of PC says and where it links to
 var quizResults = {
     gaming:  { title: "Gaming PC",  filter: "gaming",
@@ -105,12 +196,14 @@ var quizResults = {
                text: "Quiet, reliable and fast for work, study and everyday use." }
 };
 
-// Names shown next to each suggested part in the result
+// Names shown next to each part in the result
 var specLabels = [
+    ["cpu",     "Processor"],
     ["gpu",     "Graphics"],
     ["ram",     "Memory"],
     ["storage", "Storage"],
     ["cooling", "Cooling"],
+    ["psu",     "Power supply"],
     ["pcCase",  "Case"],
     ["style",   "Style"]
 ];
@@ -120,7 +213,7 @@ var specLabels = [
 var quizArea = document.getElementById("quizArea");
 var quizBar  = document.getElementById("quizBar");
 var currentQuestion = 0;
-var chosen = [];   // the answer picked for each question
+var chosen = [];       // the answer picked for each question
 var waiting = false;   // true for a moment after an answer is clicked
 
 
@@ -147,40 +240,114 @@ function showQuestion() {
 // ---------- Work out and show the result ----------
 function showResult() {
     var score = { gaming: 0, creator: 0, office: 0 };
-    var spec = {};
-    var budget = "";
+    var a = {};            // the extra answers: screen, storage, quiet, case, style...
+    var budget = 2;
     var wantsToBuild = false;
 
-    // add up every answer that was picked
+    // 1) add up the points and remember the other answers
     for (var i = 0; i < chosen.length; i++) {
         var answer = quizQuestions[i].answers[chosen[i]];
         for (var type in answer.points) {
             score[type] = score[type] + answer.points[type];
         }
-        for (var part in answer.spec) {
-            spec[part] = answer.spec[part];
+        for (var key in answer) {
+            if (key !== "text" && key !== "points") a[key] = answer[key];
         }
-        if (answer.budget) budget = answer.budget;
-        if (answer.build !== undefined) wantsToBuild = answer.build;
     }
+    if (a.budget) budget = a.budget;
+    if (a.build !== undefined) wantsToBuild = a.build;
 
     // the type with the most points wins (gaming wins a tie, then creator)
     var winner = "gaming";
     if (score.creator > score[winner]) winner = "creator";
     if (score.office  > score[winner]) winner = "office";
 
-    // an office PC doesn't need a graphics card unless it drives a 4K screen
-    if (winner === "office" && spec.gpu && spec.gpu.indexOf("4K") === -1) {
-        spec.gpu = "Built-in graphics – no extra card needed";
+    // 2) start from the build that matches the type and the budget
+    var base = builds[winner][budget];
+    var spec = {};
+    for (var part in base) spec[part] = base[part];
+
+    var notes = [];
+    var price = base.price;
+    var skipped = [];      // extras that did not fit the budget
+
+    // adds an extra only if the total still fits the budget
+    function addExtra(cost, name, apply) {
+        if (price + cost <= budgetMax[budget]) {
+            price = price + cost;
+            apply();
+        } else {
+            skipped.push(name);
+        }
     }
 
-    // the suggested parts, one row each
+    // 3) fine-tune with the other answers, only if the budget allows
+
+    // storage: move up one size at a time towards what they asked for
+    if (a.storage) {
+        var want = storageSizes.indexOf(wantedStorage[a.storage]);
+        var have = storageSizes.indexOf(spec.storage);
+        while (have < want) {
+            var next = storageSizes[have + 1];
+            var before = spec.storage;
+            addExtra(extraCost.storageStep, "more storage", function () { spec.storage = next; });
+            if (spec.storage === before) break;   // did not fit, stop
+            have++;
+        }
+    }
+
+    // cooling: "as silent as possible" gets a liquid cooler if it fits
+    if (a.quiet === 3 && spec.cooling.indexOf("liquid") === -1 && winner !== "office") {
+        addExtra(extraCost.liquid240, "a liquid cooler", function () {
+            spec.cooling = "240mm liquid cooler – cool and quiet";
+        });
+    } else if (a.quiet === 3 && spec.cooling.indexOf("240mm") === 0) {
+        addExtra(extraCost.liquid360 - extraCost.liquid240, "a bigger liquid cooler", function () {
+            spec.cooling = "360mm liquid cooler with slow, quiet fans";
+        });
+    }
+
+    // case: a full tower costs a bit more
+    spec.pcCase = a.pcCase || "Mid tower with good airflow";
+    if (a.caseLevel) {
+        spec.pcCase = "Mid tower with good airflow";
+        addExtra(extraCost.fullTower, "a full tower case", function () { spec.pcCase = a.pcCase; });
+    }
+
+    // look: full RGB and all-white parts cost a bit more
+    spec.style = a.style || "Glass side panel with soft RGB";
+    if (a.styleLevel) {
+        spec.style = "Glass side panel with soft RGB";
+        addExtra(extraCost.fancyLook, "the full RGB or all-white look", function () { spec.style = a.style; });
+    }
+
+    if (skipped.length > 0) {
+        notes.push("To stay within your budget we left out " + skipped.join(", ") + ". You can add these later.");
+    }
+
+    // screen: warn if the graphics card can't drive their screen well
+    if (a.screen && a.screen > spec.screen && winner !== "office") {
+        var screenName = a.screen === 3 ? "4K" : "1440p";
+        notes.push("For smooth " + screenName + ", a bigger budget gets you a stronger graphics card.");
+    }
+
+    // the price of memory in 2026
+    if (budget <= 2 && winner !== "office") {
+        notes.push("Memory is very expensive in 2026, so this budget puts the money into the graphics card instead.");
+    }
+
+    // 4) build the result
     var rows = "";
     for (var s = 0; s < specLabels.length; s++) {
-        var key = specLabels[s][0];
-        if (spec[key]) {
-            rows += '<div class="quiz-spec-row"><span>' + specLabels[s][1] + '</span><span>' + spec[key] + '</span></div>';
+        var k = specLabels[s][0];
+        if (spec[k]) {
+            rows += '<div class="quiz-spec-row"><span>' + specLabels[s][1] + '</span><span>' + spec[k] + '</span></div>';
         }
+    }
+
+    var noteHTML = "";
+    for (var n = 0; n < notes.length; n++) {
+        noteHTML += '<p class="quiz-note">' + notes[n] + '</p>';
     }
 
     var result = quizResults[winner];
@@ -191,10 +358,11 @@ function showResult() {
         '<p class="quiz-count">YOUR MATCH</p>' +
         '<h3 class="quiz-result-title">' + result.title + '</h3>' +
         '<p class="quiz-result-text">' + result.text + '</p>' +
-        '<p class="quiz-result-budget">Budget: <strong>' + budget + '</strong></p>' +
+        '<p class="quiz-result-budget">Budget: <strong>' + budgetNames[budget] + '</strong> · Estimated price: <strong>about £' + price.toLocaleString("en-GB") + '</strong></p>' +
         '<div class="quiz-spec">' +
             '<p class="quiz-count">WHAT WE\'D PUT IN IT</p>' +
             rows +
+            noteHTML +
         '</div>' +
         '<div class="btn-row">' +
             (wantsToBuild ? buildLink + prebuiltLink : prebuiltLink + buildLink) +
