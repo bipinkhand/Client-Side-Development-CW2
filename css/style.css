@@ -3377,3 +3377,23 @@ section:has(#cartArea) > h1,
   font-size: 13px;
   color: var(--green);
 }
+/* Cart: quantity limited to 1–10 */
+.qty-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.qty button:disabled {
+  opacity: .3;
+  cursor: not-allowed;
+}
+.qty button:disabled:hover {
+  background: transparent;
+  color: #fff;
+}
+.cart-item .qty-max {
+  font-size: 11px;
+  color: var(--green);
+  letter-spacing: .05em;
+}

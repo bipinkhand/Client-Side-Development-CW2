@@ -5,20 +5,29 @@
 //  3) "Add to cart" on any PC card adds that PC
 //  4) on cart.html it draws the items and the order summary
 //  5) + / − / Remove / Clear cart / Checkout buttons
+//     (each item's quantity stays between 1 and 10)
 // =====================================================
 
 var CART_KEY = "pcCartItems";   // the same name workstation.js uses
+var MIN_QTY = 1;                 // the smallest quantity for one item
+var MAX_QTY = 10;                // the biggest quantity for one item
 
 
 // ---------- 1) Reading and saving the cart ----------
 
 function getCart() {
   var saved = localStorage.getItem(CART_KEY);
-  if (saved) {
-    return JSON.parse(saved);
-  } else {
+  if (!saved) {
     return [];
   }
+  var cart = JSON.parse(saved);
+
+  // keep every quantity between 1 and 10 (fixes carts saved before the limit)
+  for (var i = 0; i < cart.length; i++) {
+    if (cart[i].qty > MAX_QTY) cart[i].qty = MAX_QTY;
+    if (cart[i].qty < MIN_QTY) cart[i].qty = MIN_QTY;
+  }
+  return cart;
 }
 
 function saveCart(cart) {
@@ -49,15 +58,19 @@ function updateCount() {
 
 // ---------- 3) Adding a PC ----------
 
+// returns false if this PC is already at the maximum quantity
 function addToCart(name, price) {
   var cart = getCart();
   var found = false;
 
-  // already in the cart? then just add one more
+  // already in the cart? then add one more, up to the maximum
   for (var i = 0; i < cart.length; i++) {
     if (cart[i].name === name && !cart[i].parts) {
-      cart[i].qty = cart[i].qty + 1;
       found = true;
+      if (cart[i].qty >= MAX_QTY) {
+        return false;
+      }
+      cart[i].qty = cart[i].qty + 1;
     }
   }
 
@@ -67,6 +80,7 @@ function addToCart(name, price) {
   }
 
   saveCart(cart);
+  return true;
 }
 
 // "Add to cart" button on any PC card (prebuilt, recommended, trending, home page)
@@ -95,9 +109,9 @@ document.addEventListener("click", function (event) {
     price = Number(spans[1].textContent.replace(/[^0-9]/g, ""));   // "£1,199" -> 1199
   }
 
-  addToCart(name, price);
+  var added = addToCart(name, price);
 
-  button.textContent = "✓ Added";
+  button.textContent = added ? "✓ Added" : "Max " + MAX_QTY + " in cart";
   setTimeout(function () {
     button.textContent = "Add to cart";
   }, 1200);
@@ -168,10 +182,13 @@ function showCart() {
           '<small>' + itemDetails(item) + '</small>' +
           '<button class="remove" data-act="remove" data-i="' + i + '">Remove</button>' +
         '</div>' +
-        '<div class="qty">' +
-          '<button data-act="minus" data-i="' + i + '">−</button>' +
-          '<span>' + item.qty + '</span>' +
-          '<button data-act="plus" data-i="' + i + '">+</button>' +
+        '<div class="qty-box">' +
+          '<div class="qty">' +
+            '<button data-act="minus" data-i="' + i + '" aria-label="One less"' + (item.qty <= MIN_QTY ? ' disabled' : '') + '>−</button>' +
+            '<span aria-live="polite">' + item.qty + '</span>' +
+            '<button data-act="plus" data-i="' + i + '" aria-label="One more"' + (item.qty >= MAX_QTY ? ' disabled' : '') + '>+</button>' +
+          '</div>' +
+          (item.qty >= MAX_QTY ? '<small class="qty-max">Max ' + MAX_QTY + '</small>' : '') +
         '</div>' +
         '<div class="price">' + money(lineTotal) + '</div>' +
       '</div>';
@@ -211,12 +228,13 @@ document.addEventListener("click", function (event) {
   var cart = getCart();
 
   if (action === "plus") {
-    cart[i].qty = cart[i].qty + 1;
+    if (cart[i].qty < MAX_QTY) {
+      cart[i].qty = cart[i].qty + 1;
+    }
 
   } else if (action === "minus") {
-    cart[i].qty = cart[i].qty - 1;
-    if (cart[i].qty < 1) {
-      cart.splice(i, 1);           // last one -> remove the row
+    if (cart[i].qty > MIN_QTY) {   // stops at 1 – use "Remove" to delete the item
+      cart[i].qty = cart[i].qty - 1;
     }
 
   } else if (action === "remove") {
