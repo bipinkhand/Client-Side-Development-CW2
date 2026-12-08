@@ -70,7 +70,7 @@ We used GitHub to keep our work safe and to share it with each other.
 Name & What they made
 1. Bipin Khand--> trending page, howitworks page (with the quiz), login page |
 2. Manoj Gurung--> home page, prebuilt page, recommended page, cart page |
-3. Binod KC--> workstation page (build your own computer), contact Us page
+3. Binod KC--> workstation page (build your own computer), contact Us page |
 
 # Thank you to
 1. Branch Education for the background video. You can find them on YouTube: [youtube.com/@brancheducation](https://www.youtube.com/@brancheducation)
