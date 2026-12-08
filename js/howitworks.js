@@ -1,29 +1,38 @@
-// Step 1 is showing when the page loads.
-// The button then shows step 2, 3 and 4, one at a time.
-var steps = document.querySelectorAll("#how .step");
-var nextBtn = document.getElementById("next-btn");
+// ===== HOW IT WORKS: show the steps one click at a time (jQuery) =====
+// Step 1 shows when the page loads.
+// Each click on the button reveals the next step with an animation.
 
-// hide every step EXCEPT the first one (start the loop at 1, not 0)
-for (var i = 1; i < steps.length; i++) {
-    steps[i].classList.add("hidden");
-}
+$(function () {
+  var $steps   = $("#how .step");
+  var $nextBtn = $("#next-btn");
+  var shown    = 1;                       // how many steps are showing
 
-// This function shows the next hidden step
-function showNextStep() {
-    var hiddenSteps = document.querySelectorAll("#how .step.hidden");
+  // hide every step except the first one
+  $steps.slice(1).hide();
 
-    if (hiddenSteps.length > 0) {
-        hiddenSteps[0].classList.remove("hidden");
-        hiddenSteps[0].classList.add("show");
+  // button text shows progress, e.g. "Show next step (2 of 4)"
+  function updateButton() {
+    $nextBtn.text("Show next step (" + (shown + 1) + " of " + $steps.length + ")");
+  }
+  updateButton();
+
+  $nextBtn.on("click", function () {
+    var $next = $steps.eq(shown);
+    if (!$next.length) return;
+
+    // slide the step in from below while it fades in
+    $next
+      .css({ opacity: 0, position: "relative", top: "30px" })
+      .show()
+      .animate({ opacity: 1, top: 0 }, 600);
+
+    shown++;
+
+    if (shown >= $steps.length) {
+      // every step is showing: fade the button away
+      $nextBtn.fadeOut(400);
+    } else {
+      updateButton();
     }
-
-    // When every step is showing, hide the button
-    if (hiddenSteps.length <= 1) {
-        nextBtn.style.display = "none";
-    }
-}
-
-// Run the function when the button is clicked
-if (nextBtn) {
-    nextBtn.addEventListener("click", showNextStep);
-}
+  });
+});
