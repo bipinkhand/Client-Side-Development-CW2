@@ -1,20 +1,6 @@
-// =====================================================
-//  "FIND YOUR PC" QUIZ  (How it works page)
-//  10 questions, one at a time.
-//
-//  How the result is worked out:
-//  1) "points" from the answers decide the TYPE of PC: gaming / creator / office
-//  2) the BUDGET answer picks the matching ready-made spec from "builds" below,
-//     so the parts always fit the money (parts prices are for December 2026)
-//  3) a few answers (storage, cooling, case, look) fine-tune the spec,
-//     but only if the budget can pay for it
-//
-//  To change a question or answer, edit quizQuestions.
-//  To change the suggested parts or prices, edit builds.
-// =====================================================
 
 var quizQuestions = [
-    {   // 1
+    {   // 1 Question
         question: "What will you mostly use your PC for?",
         answers: [
             { text: "🎮 Gaming",                    points: { gaming: 3 } },
@@ -23,7 +9,7 @@ var quizQuestions = [
             { text: "📡 Gaming and streaming",     points: { gaming: 2, creator: 2 } }
         ]
     },
-    {   // 2
+    {   // 2 Question
         question: "Which of these sounds most like you?",
         answers: [
             { text: "Fortnite, Valorant, CS2 at high fps",     points: { gaming: 2 } },
@@ -32,7 +18,7 @@ var quizQuestions = [
             { text: "Teams, Office and lots of browser tabs",  points: { office: 3 } }
         ]
     },
-    {   // 3
+    {   // 3 Question
         question: "What screen will you use it with?",
         answers: [
             { text: "1080p (Full HD)",   points: { office: 1 },             screen: 1 },
@@ -41,7 +27,7 @@ var quizQuestions = [
             { text: "Not sure yet",      points: {},                        screen: 1 }
         ]
     },
-    {   // 4
+    {   // 4 Question
         question: "How much do you do at once?",
         answers: [
             { text: "One thing at a time",                     points: { office: 1 } },
@@ -50,7 +36,7 @@ var quizQuestions = [
             { text: "Gaming + streaming + Discord together",   points: { gaming: 1, creator: 1 } }
         ]
     },
-    {   // 5
+    {   // 5 Question
         question: "How much storage do you need?",
         answers: [
             { text: "Just a few apps and documents",       points: { office: 2 },   storage: 1 },
@@ -59,7 +45,7 @@ var quizQuestions = [
             { text: "Huge video and photo files",          points: { creator: 2 },  storage: 3 }
         ]
     },
-    {   // 6
+    {   // 6 Question
         question: "How quiet does it need to be?",
         answers: [
             { text: "I don't mind a bit of fan noise",   points: { gaming: 1 },              quiet: 1 },
@@ -67,7 +53,7 @@ var quizQuestions = [
             { text: "As silent as possible",             points: { creator: 1, office: 1 },  quiet: 3 }
         ]
     },
-    {   // 7
+    {   // 7 Question
         question: "How big can the PC be?",
         answers: [
             { text: "Small – it sits on my desk",         points: { office: 1 },             pcCase: "Compact mini tower" },
@@ -75,7 +61,7 @@ var quizQuestions = [
             { text: "Big – I want room to upgrade later", points: { gaming: 1, creator: 1 }, pcCase: "Full tower with space for upgrades", caseLevel: 2 }
         ]
     },
-    {   // 8
+    {   // 8 Question
         question: "How should it look?",
         answers: [
             { text: "Plain and simple",        points: { office: 1 },   style: "Clean, no lighting" },
@@ -84,7 +70,7 @@ var quizQuestions = [
             { text: "All-white build",         points: {},              style: "All-white parts and case",       styleLevel: 2 }
         ]
     },
-    {   // 9
+    {   // 9 Question
         question: "What is your budget?",
         answers: [
             { text: "Under £1,200",      points: { office: 1 },             budget: 1 },
@@ -93,7 +79,7 @@ var quizQuestions = [
             { text: "£3,500 or more",   points: { gaming: 1, creator: 1 }, budget: 4 }
         ]
     },
-    {   // 10
+    {   // 10 Question
         question: "Do you want to pick every part yourself?",
         answers: [
             { text: "Yes, I want to choose each part",  build: true },
@@ -105,13 +91,6 @@ var quizQuestions = [
 // The budget ranges, shown in the result
 var budgetNames = { 1: "Under £1,200", 2: "£1,200 – £2,000", 3: "£2,000 – £3,500", 4: "£3,500 or more" };
 
-// =====================================================
-//  SUGGESTED BUILDS  (UK prices, December 2026)
-//  One build for each type of PC at each budget.
-//  Memory (RAM) prices are very high in 2026, so cheaper builds
-//  use 16GB and only the bigger budgets move up to 32GB or 64GB.
-//  "screen" = the biggest screen the graphics card handles well (1 = 1080p, 2 = 1440p, 3 = 4K)
-// =====================================================
 var builds = {
     gaming: {
         1: { price: 1150,  screen: 1,
@@ -169,21 +148,21 @@ var builds = {
     }
 };
 
-// The most each budget can spend (used to check extras still fit)
+// The most each budget can spend  and used to check extras still fit
 var budgetMax = { 1: 1200, 2: 2000, 3: 3500, 4: 99999 };
 
-// Roughly what each extra adds to the price (December 2026)
+// Roughly what each extra adds to the price 
 var extraCost = {
-    storageStep: 170,   // each size up: 1TB -> 2TB -> 4TB
+    storageStep: 170,   // each size up: 1TB to 4TB
     liquid240:   60,    // 240mm liquid cooler instead of an air cooler
     liquid360:   80,    // 360mm liquid cooler instead of an air cooler
     fullTower:   70,    // full tower instead of a mid tower
-    fancyLook:   70     // full RGB fans or all-white parts
+    fancyLook:   70     // full RGB fans or all white parts
 };
 
 // Storage sizes, smallest to biggest
 var storageSizes = ["512GB NVMe SSD", "1TB NVMe SSD", "2TB NVMe SSD", "4TB NVMe SSD"];
-// storage the user asked for (from question 5)
+// storage the user asked for from question 5
 var wantedStorage = { 1: "1TB NVMe SSD", 2: "2TB NVMe SSD", 3: "4TB NVMe SSD" };
 
 // What each type of PC says and where it links to
@@ -209,7 +188,7 @@ var specLabels = [
 ];
 
 
-// ---------- Keeping track ----------
+//  Keeping track
 var quizArea = document.getElementById("quizArea");
 var quizBar  = document.getElementById("quizBar");
 var currentQuestion = 0;
@@ -217,7 +196,7 @@ var chosen = [];       // the answer picked for each question
 var waiting = false;   // true for a moment after an answer is clicked
 
 
-// ---------- Show one question ----------
+// Show one question 
 function showQuestion() {
     var q = quizQuestions[currentQuestion];
 
@@ -237,7 +216,7 @@ function showQuestion() {
 }
 
 
-// ---------- Work out and show the result ----------
+//  Work out and show the result 
 function showResult() {
     var score = { gaming: 0, creator: 0, office: 0 };
     var a = {};            // the extra answers: screen, storage, quiet, case, style...
@@ -257,7 +236,7 @@ function showResult() {
     if (a.budget) budget = a.budget;
     if (a.build !== undefined) wantsToBuild = a.build;
 
-    // the type with the most points wins (gaming wins a tie, then creator)
+    // the type with the most points wins gaming wins a tie, then creator
     var winner = "gaming";
     if (score.creator > score[winner]) winner = "creator";
     if (score.office  > score[winner]) winner = "office";
@@ -296,7 +275,7 @@ function showResult() {
         }
     }
 
-    // cooling: "as silent as possible" gets a liquid cooler if it fits
+    // cooling: as silent as possible gets a liquid cooler if it fits
     if (a.quiet === 3 && spec.cooling.indexOf("liquid") === -1 && winner !== "office") {
         addExtra(extraCost.liquid240, "a liquid cooler", function () {
             spec.cooling = "240mm liquid cooler – cool and quiet";
@@ -314,7 +293,7 @@ function showResult() {
         addExtra(extraCost.fullTower, "a full tower case", function () { spec.pcCase = a.pcCase; });
     }
 
-    // look: full RGB and all-white parts cost a bit more
+    // look: full RGB and all white parts cost a bit more
     spec.style = a.style || "Glass side panel with soft RGB";
     if (a.styleLevel) {
         spec.style = "Glass side panel with soft RGB";
@@ -331,7 +310,7 @@ function showResult() {
         notes.push("For smooth " + screenName + ", a bigger budget gets you a stronger graphics card.");
     }
 
-    // the price of memory in 2026
+    // the price of memory
     if (budget <= 2 && winner !== "office") {
         notes.push("Memory is very expensive in 2026, so this budget puts the money into the graphics card instead.");
     }
@@ -373,13 +352,13 @@ function showResult() {
 }
 
 
-// ---------- Clicks ----------
+// Clicks 
 quizArea.addEventListener("click", function (e) {
 
-    // picked an answer -> remember it, then go to the next question (or the result)
+    // picked an answer -> remember it, then go to the next question or the result
     var answerBtn = e.target.closest(".quiz-answer");
     if (answerBtn) {
-        if (waiting) return;              // stops a double-click skipping a question
+        if (waiting) return;              // stops a doubleclick skipping a question
         waiting = true;
         chosen[currentQuestion] = Number(answerBtn.getAttribute("data-i"));
         answerBtn.classList.add("picked");
@@ -412,5 +391,5 @@ quizArea.addEventListener("click", function (e) {
 });
 
 
-// ---------- Start ----------
+//Start
 showQuestion();

@@ -1,19 +1,10 @@
-// =====================================================
-//  CART  (load this on every page)
-//  1) reads and saves the cart in the browser
-//  2) keeps the 🛒 number in the header up to date
-//  3) "Add to cart" on any PC card adds that PC
-//  4) on cart.html it draws the items and the order summary
-//  5) + / − / Remove / Clear cart / Checkout buttons
-//     (each item's quantity stays between 1 and 10)
-// =====================================================
 
-var CART_KEY = "pcCartItems";   // the same name workstation.js uses
+var CART_KEY = "pcCartItems";   // the same name workstation.js used
 var MIN_QTY = 1;                 // the smallest quantity for one item
 var MAX_QTY = 10;                // the biggest quantity for one item
 
 
-// ---------- 1) Reading and saving the cart ----------
+//1) Reading and saving the cart 
 
 function getCart() {
   var saved = localStorage.getItem(CART_KEY);
@@ -41,7 +32,7 @@ function money(number) {
 }
 
 
-// ---------- 2) The 🛒 number in the header ----------
+// 2) The cart number in the header
 
 function updateCount() {
   var countBox = document.getElementById("cartCount");
@@ -56,14 +47,14 @@ function updateCount() {
 }
 
 
-// ---------- 3) Adding a PC ----------
+// 3) Adding a PC 
 
 // returns false if this PC is already at the maximum quantity
 function addToCart(name, price) {
   var cart = getCart();
   var found = false;
 
-  // already in the cart? then add one more, up to the maximum
+  // already in the cart so then add one more or up to the maximum
   for (var i = 0; i < cart.length; i++) {
     if (cart[i].name === name && !cart[i].parts) {
       found = true;
@@ -74,7 +65,7 @@ function addToCart(name, price) {
     }
   }
 
-  // not in the cart yet? add it
+  // not in the cart yet but can add it
   if (found === false) {
     cart.push({ id: Date.now(), name: name, price: price, qty: 1 });
   }
@@ -83,7 +74,7 @@ function addToCart(name, price) {
   return true;
 }
 
-// "Add to cart" button on any PC card (prebuilt, recommended, trending, home page)
+// "Add to cart" button on any PC card (prebuilt, recommended, trending, index page)
 document.addEventListener("click", function (event) {
   var button = event.target.closest(".add-btn");
   if (!button) {
@@ -99,7 +90,6 @@ document.addEventListener("click", function (event) {
   var price = 0;
 
   if (button.dataset.name) {
-    // trending top 4: <button class="add-btn" data-name="..." data-price="...">
     name  = button.dataset.name;
     price = Number(button.dataset.price);
   } else {
@@ -118,14 +108,12 @@ document.addEventListener("click", function (event) {
 });
 
 
-// ---------- 4) The cart page (cart.html) ----------
-
-// the small grey text under each item's name
+//  4) The cart page (cart.html)
 function itemDetails(item) {
   var details = "";
 
   if (item.detail) {
-    // older items saved with a "detail" text
+    // older items saved with a detail text
     details = item.detail;
   } else if (item.parts) {
     // a custom build from the Workstation page: list its parts
@@ -150,7 +138,7 @@ function showCart() {
 
   var cart = getCart();
 
-  // ----- Empty cart -----
+  // Empty cart 
   if (cart.length === 0) {
     area.innerHTML =
       '<div class="cart-empty">' +
@@ -164,7 +152,7 @@ function showCart() {
     return;
   }
 
-  // ----- One row for each item -----
+  // One row for each item
   var rows = "";
   var total = 0;
   var count = 0;
@@ -194,7 +182,7 @@ function showCart() {
       '</div>';
   }
 
-  // ----- Order summary box -----
+  // order summmary box
   var summary =
     '<aside class="order-box">' +
       '<div class="top"><p class="label">ORDER SUMMARY</p><strong>' + money(total) + '</strong></div>' +
@@ -215,7 +203,7 @@ function showCart() {
 }
 
 
-// ---------- 5) Buttons on the cart page ----------
+// 5) Buttons on the cart page 
 
 document.addEventListener("click", function (event) {
   var button = event.target.closest("[data-act]");
@@ -258,12 +246,12 @@ document.addEventListener("click", function (event) {
 });
 
 
-// ---------- Start ----------
+//  Start
 updateCount();
 showCart();
 
 
-// ---------- Header: make the link for this page green ----------
+// Header: make the link for this page
 var navLinks = document.querySelectorAll(".nav nav a");
 var thisPage = location.pathname.split("/").pop();   // e.g. "trending.html"
 if (thisPage === "") {

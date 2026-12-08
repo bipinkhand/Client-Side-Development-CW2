@@ -1,16 +1,6 @@
-// =====================================================
-//  UPGRADE SERVICE  (Contact page, jQuery)
-//  1) builds the choices from the lists below
-//  2) adds up a live estimate as you pick
-//  3) checks the form, then shows a confirmation with a reference number
-//  4) saves each request in the browser and lists them under the form
-//
-//  Part prices are the same as the Workstation page.
-// =====================================================
-
 $(function () {
 
-  // ---------- 1) The choices (edit prices here) ----------
+  // 1) The choices (edit prices here)
   var choices = {
     gpu: [
       { name: "Keep mine",               price: 0 },
@@ -72,7 +62,7 @@ $(function () {
   });
 
 
-  // ---------- 2) Live estimate ----------
+  //2) Live estimate
   // returns the chosen items and the total
   function getEstimate() {
     var items = [];
@@ -126,7 +116,7 @@ $(function () {
   showEstimate();
 
 
-  // ---------- 3) Sending the request ----------
+  //3) Sending the request
   function showMessage(text) {
     $("#upMsg").text(text).hide().fadeIn(250);
   }
@@ -211,7 +201,7 @@ $(function () {
   });
 
 
-  // ---------- 4) Saved requests ----------
+  //4) Saved requests
   function getRequests() {
     try {
       return JSON.parse(localStorage.getItem(SAVE_KEY)) || [];

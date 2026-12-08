@@ -55,7 +55,7 @@ function updateLoginButton(){
 window.addEventListener("storage", updateLoginButton);
 updateLoginButton();
 
-// ☰ menu: open/close on click
+// menu: open/close on click
 var burger = document.getElementById("burger");
 var menu = document.getElementById("menu");
 if (burger && menu) {

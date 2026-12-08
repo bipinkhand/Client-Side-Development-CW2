@@ -1,12 +1,8 @@
-// Wrapped in a function so its names ($, gbp, selected...) can't clash with script.js / cart.js
 (function () {
-
-// =====================================================
 //  1) EDIT YOUR PARTS HERE
 //  Fields: brand, name, price, chips (small tags), trending (true/false)
 //  CPU & motherboard have "socket" (must match)
 //  CPU, GPU have "watts" (power use). PSU has "watts" (capacity)
-// =====================================================
 var categories = [
   { key:"cpu", short:"CPU", title:"Processor", parts:[
     { brand:"AMD",   name:"Ryzen 5 7600",    price:159, socket:"AM5",     watts:65,  chips:["6 cores / 12 threads","5.1 GHz boost"] },
@@ -61,10 +57,7 @@ var categories = [
   ]}
 ];
 
-// =====================================================
 //  2) HELPERS
-// =====================================================
-
 // Shows a price as £1,299
 function gbp(n) {
   return "£" + n.toLocaleString("en-GB");
@@ -75,11 +68,11 @@ function $(id) {
   return document.getElementById(id);
 }
 
-var selected = {};    // the chosen part for each step, e.g. { cpu: partObject, gpu: partObject }
+var selected = {};    // the chosen part for each step, e.g.cpu: partObject, gpu: partObject
 var current = 0;      // which step is open
 
 
-// --- Save / load the build in the browser ---
+//Save / load the build in the browser
 function saveBuild() {
   var names = {};
   for (var key in selected) {
@@ -88,7 +81,7 @@ function saveBuild() {
   try {
     localStorage.setItem("pcBuild", JSON.stringify(names));
   } catch (e) {
-    // the browser won't save (e.g. private mode), so just carry on
+    // the browser won't save, so just carry on
   }
 }
 
@@ -109,7 +102,7 @@ function loadBuild() {
 }
 
 
-// --- Check the chosen parts work together ---
+// Check the chosen parts work together
 function getProblems() {
   var problems = [];
   var cpu  = selected.cpu;
@@ -136,12 +129,8 @@ function getProblems() {
   return problems;
 }
 
-
-// =====================================================
 //  3) DRAW THE PAGE
-// =====================================================
-
-// --- The step tabs ---
+//The step tabs
 function renderTabs() {
   var html = "";
   for (var i = 0; i < categories.length; i++) {
@@ -158,7 +147,7 @@ function renderTabs() {
   $("tabs").innerHTML = html;
 }
 
-// --- The options of the current step ---
+//The options of the current step
 function renderOptions() {
   var cat = categories[current];
   $("catTitle").textContent = cat.title;
@@ -226,7 +215,7 @@ function renderOptions() {
   $("options").innerHTML = html;
 }
 
-// --- The summary box ---
+// The summary box
 function renderSummary() {
   var total = 0;
   var count = 0;
@@ -280,12 +269,8 @@ function renderAll() {
   renderSummary();
 }
 
-
-// =====================================================
-//  4) CLICKS
-// =====================================================
-
-// Click a step tab -> open that step
+//  4) CLICK
+// Click a step tab
 $("tabs").addEventListener("click", function (e) {
   var b = e.target.closest("button");
   if (!b) {
@@ -349,7 +334,7 @@ $("resetBtn").addEventListener("click", function () {
   renderAll();
 });
 
-// Add the finished build to the cart (stored in the browser; a cart page can read "pcCartItems")
+// Add the finished build to the cart
 $("addBtn").addEventListener("click", function () {
   var parts = [];
   var price = 0;
@@ -384,10 +369,7 @@ if ($("saveBtn")) {
   });
 }
 
-
-// =====================================================
 //  5) START
-// =====================================================
 loadBuild();
 renderAll();
 

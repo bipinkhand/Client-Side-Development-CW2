@@ -4,7 +4,7 @@ const area = document.getElementById("cartArea");
 function draw(){
   const items = getCart();
 
-  // ----- Empty cart -----
+  // Empty card
   if(!items.length){
     area.innerHTML = `
       <div class="cart-empty">
@@ -18,7 +18,7 @@ function draw(){
     return;
   }
 
-  // ----- Items + summary -----
+  //Items + summary 
   const total = items.reduce((t,i) => t + i.price * i.qty, 0);
   const count = items.reduce((t,i) => t + i.qty, 0);
 

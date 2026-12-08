@@ -1,6 +1,3 @@
-// ===== HOW IT WORKS: show the steps one click at a time (jQuery) =====
-// Step 1 shows when the page loads.
-// Each click on the button reveals the next step with an animation.
 
 $(function () {
   var $steps   = $("#how .step");
@@ -10,7 +7,7 @@ $(function () {
   // hide every step except the first one
   $steps.slice(1).hide();
 
-  // button text shows progress, e.g. "Show next step (2 of 4)"
+  // button text shows progress 
   function updateButton() {
     $nextBtn.text("Show next step (" + (shown + 1) + " of " + $steps.length + ")");
   }

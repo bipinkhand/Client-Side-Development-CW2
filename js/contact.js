@@ -1,6 +1,3 @@
-// ===== CONTACT FORM =====
-// This is a demo: it checks the fields and shows a thank-you message.
-// Works on contact.html and on the home page form.
 
 var form = document.getElementById("contactForm");
 var msg  = document.getElementById("formMsg");
@@ -10,7 +7,7 @@ if (form) {
     e.preventDefault();
 
     // the fields that must be filled in
-    // (subject only exists on contact.html, so we check it is there)
+    // subject only exists on contact.html, so we check it is there
     var ids = ["name", "email", "subject", "message"];
     var fields = [];
     for (var i = 0; i < ids.length; i++) {
@@ -27,7 +24,7 @@ if (form) {
     msg.className = "";
     msg.textContent = "";
 
-    // 1) all fields filled?
+    // 1) all fields are filled
     var emptyCount = 0;
     for (var k = 0; k < fields.length; k++) {
       if (fields[k].value.trim() === "") {
@@ -41,7 +38,7 @@ if (form) {
       return;
     }
 
-    // 2) email looks valid? (has @ and a dot after it)
+    // 2) email looks valid (has @ and a dot after it)
     var email = document.getElementById("email");
     var value = email.value.trim();
     var at  = value.indexOf("@");

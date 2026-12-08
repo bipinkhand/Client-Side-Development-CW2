@@ -1,9 +1,3 @@
-// ===== TRENDING PAGE =====
-// Needs (in this order): cart.js, auth.js, data.js, then this file.
-
-// 4 trending PCs from each section.
-// The names MUST be the same as the names in data.js.
-// If a name is wrong, the page fills the gap with another PC from that section.
 var trendingPicks = [
   { tag: "GAMING",  title: "Gaming",  names: ["EdaCore Phantom", "EdaCore Titan", "EdaCore Apex", "EdaCore Vortex"] },
   { tag: "CREATOR", title: "Creator", names: ["EdaCore Creator Studio", "EdaCore ProArt", "EdaCore Stream", "EdaCore ProCreate"] },
@@ -11,7 +5,7 @@ var trendingPicks = [
 ];
 
 
-// ---------- 1. Find 4 PCs for one section ----------
+//1. Find 4 PCs for one section 
 function findTrendPcs(tag, names) {
   var list = [];
 
@@ -38,7 +32,7 @@ function findTrendPcs(tag, names) {
 }
 
 
-// ---------- 2. Build the "More trending" sections ----------
+//2. Build the "More trending" sections 
 var trendSections = document.getElementById("trendSections");
 
 if (typeof pcs === "undefined" || typeof cardHTML !== "function") {
@@ -72,7 +66,7 @@ if (typeof pcs === "undefined" || typeof cardHTML !== "function") {
 }
 
 
-// ---------- 3. Filter buttons: show one section, or all ----------
+//3. Filter buttons: show one section, or all 
 var trendFilters = document.getElementById("trendFilters");
 
 if (trendFilters) {
@@ -105,7 +99,7 @@ if (trendFilters) {
 }
 
 
-// ---------- 4. "Popular parts" bars grow in ----------
+//4. "Popular parts" bars grow in
 function fillBars() {
   var bars = document.querySelectorAll(".bar-fill");
   for (var i = 0; i < bars.length; i++) {
@@ -115,7 +109,7 @@ function fillBars() {
 setTimeout(fillBars, 300);
 
 
-// ---------- 5. "View full specs" pop-up (top 4 PCs) ----------
+//5. "View full specs" pop-up (top 4 PCs) 
 var modal      = document.getElementById("modal");
 var modalImg   = document.getElementById("modal-img");
 var modalTitle = document.getElementById("modal-title");

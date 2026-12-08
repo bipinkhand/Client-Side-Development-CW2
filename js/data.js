@@ -1,5 +1,5 @@
 var pcs = [
-  //OFFICE
+  //OFFICE PCs
   { name:"EdaCore ExpertBook", price:629, tag:"OFFICE", desc:"Email, browsing and documents on a budget.", img:"../images/expertbook.webp", light:true,
     cpu:"Core i3-14100", gpu:"Integrated Intel UHD 730", ram:"8GB DDR4-3200", storage:"256GB NVMe", mobo:"MSI PRO H610M-E DDR4" },
 
@@ -25,7 +25,7 @@ var pcs = [
     cpu:"Ryzen 9 9950X", gpu:"GeForce RTX 5070 12GB", ram:"64GB DDR5-6000", storage:"2TB NVMe", mobo:"ASUS ProArt X870E-Creator WiFi" },
 
 
-  //GAMING 
+  //GAMING PCs
   { name:"EdaCore Spark", price:1129, tag:"GAMING", desc:"1080p esports, ready out of the box.", img:"../images/spark.webp", light:false,
     cpu:"Ryzen 5 5500", gpu:"GeForce RTX 5050 8GB", ram:"16GB DDR4-3200", storage:"512GB NVMe", mobo:"MSI B550 Gaming Plus" },
 
@@ -56,7 +56,7 @@ var pcs = [
   { name:"EdaCore Slakoth", price:5199, tag:"GAMING", desc:"Maxed-out 4K and ray tracing, no limits.", img:"../images/slakoth.webp", light:false,
     cpu:"Ryzen 9 9950X3D", gpu:"GeForce RTX 5080 16GB", ram:"64GB DDR5-6400", storage:"4TB NVMe", mobo:"ASUS ROG Crosshair X870E Hero" },
 
-  // CREATOR 
+  // CREATOR PCs
   { name:"EdaCore ProCreate Audio", price:1529, tag:"CREATOR", desc:"Quiet and fast for music production.", img:"../images/procreateaudio.webp", light:true,
     cpu:"Ryzen 7 7700", gpu:"Integrated Radeon", ram:"32GB DDR5-5600", storage:"2TB NVMe", mobo:"ASUS Prime B650M-A WiFi" },
 
@@ -94,7 +94,7 @@ var pcs = [
 var recommendedNames = ["EdaCore Titan", "EdaCore Creator Studio", "EdaCore Infernape", "EdaCore Business Pro", "EdaCore Apex"];
 var trendingNames    = ["EdaCore Office Lite", "EdaCore Stream", "EdaCore Spark"];
 
-// Top parts this week: name, "BRAND · TYPE", price
+// Top parts this week: name, brand, type , price
 var topParts = [
   ["Liquid Freezer III 360",    "ARCTIC · COOLER", 109],
   ["H6 Flow",                   "NZXT · CASE",     129],
@@ -107,7 +107,7 @@ var topParts = [
   ["GeForce RTX 5090",          "NVIDIA · GPU",   6799]
 ];
 
-// ===== HELPERS =====
+// HELPERS 
 
 // Finds the PCs with these names (capitals and extra spaces don't matter)
 function pickPcs(names) {
@@ -124,16 +124,14 @@ function pickPcs(names) {
   return list;
 }
 
-// Shows a price as £1,299 (kept here so data.js doesn't need any other file)
+// Shows a price as £1,299 (kept here so data.js doesn't need any other file
 function formatPrice(n) {
   return "£" + n.toLocaleString("en-GB");
 }
 
-// ===== PC PICTURES =====
-// Each PC uses its own picture if you fill in  img:"../images/your-photo.jpg"
-// Otherwise it uses its section's picture: images/gaming.svg,
-// images/creator.svg or images/office.svg
-// If a picture can't be found, the grey "PC IMAGE" box shows instead.
+// PC PICTURE
+// Each PC uses its own picture if you fill in 
+// If a picture can't be found, the grey PC IMAGE box shows instead.
 var sectionPictures = {
   GAMING:  "../images/gaming.svg",
   CREATOR: "../images/creator.svg",
@@ -146,8 +144,8 @@ function pictureOf(pc) {
     img = pc.img.trim();
   }
 
-  // If you only typed a file name (e.g. "pulse.webp"), look for it in images/
-  if (img !== "" && img.indexOf("/") === -1) {
+  // If you only typed a file name and  look for it in images
+    if (img !== "" && img.indexOf("/") === -1) {
     img = "../images/" + img;
   }
 
@@ -171,7 +169,7 @@ function pictureHTML(pc) {
     backup = sectionPictures[pc.tag];
   }
 
-  // If the photo is missing, try the section picture; if that is missing too, show the grey box
+  // If the photo is missing, try the section picture and if that is missing too then show the grey box
   var onerr;
   if (backup !== "" && backup !== src) {
     onerr = "if(this.dataset.b){this.remove()}else{this.dataset.b=1;this.src='" + backup + "'}";
@@ -218,13 +216,12 @@ function cardsHTML(list) {
   return html;
 }
 
-// Ranked "top parts" list
+// Ranked top parts list
 function partsListHTML() {
   var html = "";
   for (var i = 0; i < topParts.length; i++) {
     var part = topParts[i];
 
-    // 1 -> "01", 2 -> "02" ... 10 -> "10"
     var rank = String(i + 1);
     if (rank.length < 2) {
       rank = "0" + rank;
