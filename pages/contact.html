@@ -147,6 +147,81 @@
 
     </div>
   </section>
+  <!-- UPGRADE SERVICE: upgrade a PC you already own (prices and logic in js/upgrade.js) -->
+  <section class="section up-page" id="upgrade">
+    <p class="label">02 / UPGRADE SERVICE</p>
+    <h2>Upgrade the PC you already own</h2>
+    <p class="intro">Pick what you'd like upgraded and we'll fit it, test it for 24 hours and give it back. Not sure? Choose "Keep mine" and tell us about your PC – we'll advise.</p>
+
+    <div class="up-grid">
+
+      <form id="upgradeForm" class="up-form" novalidate>
+
+        <fieldset>
+          <legend>Graphics card</legend>
+          <div class="up-options" data-part="gpu"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Memory (RAM)</legend>
+          <div class="up-options" data-part="ram"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Storage</legend>
+          <div class="up-options" data-part="ssd"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Cooling</legend>
+          <div class="up-options" data-part="cool"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Extras</legend>
+          <div class="up-options" data-part="extras"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>How will we get your PC?</legend>
+          <div class="up-options" data-part="service"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Your details</legend>
+          <div class="form-row">
+            <label>FULL NAME *
+              <input type="text" id="upName" placeholder="e.g. Alex Smith" autocomplete="name" required aria-required="true">
+            </label>
+            <label>EMAIL *
+              <input type="email" id="upEmail" placeholder="you@example.com" autocomplete="email" required aria-required="true">
+            </label>
+          </div>
+          <label>YOUR CURRENT PC *
+            <textarea id="upPc" rows="3" placeholder="e.g. Ryzen 5 3600, GTX 1660, 16GB RAM, 500GB SSD – bought in 2020" required aria-required="true"></textarea>
+          </label>
+        </fieldset>
+
+        <p id="upMsg" role="alert" aria-live="assertive"></p>
+      </form>
+
+      <aside class="up-summary" aria-live="polite">
+        <p class="label">YOUR ESTIMATE</p>
+        <strong id="upTotal">£0</strong>
+        <ul id="upList"><li class="up-empty">Nothing chosen yet</li></ul>
+        <p class="up-small">Parts + fitting, 24h testing and 2-year parts warranty. Prices inc. VAT.</p>
+        <button class="btn btn-green" type="submit" form="upgradeForm">Request this upgrade →</button>
+      </aside>
+
+    </div>
+
+    <div id="upDone"></div>
+
+    <div class="up-history">
+      <h3>Your upgrade requests</h3>
+      <div id="upHistory"></div>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -167,5 +242,6 @@
 <script src="../js/cart.js"></script>
 <script src="../js/auth.js"></script>
 <script src="../js/contact.js"></script>
+<script src="../js/upgrade.js"></script>
 </body>
 </html>

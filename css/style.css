@@ -3397,3 +3397,192 @@ section:has(#cartArea) > h1,
   color: var(--green);
   letter-spacing: .05em;
 }
+/* =========================================================
+   UPGRADE SERVICE (Contact page)
+   ========================================================= */
+.up-page > h2,
+.up-page > .label {
+  color: #fff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, .6);
+}
+.up-page > .intro {
+  color: #e6e6e6;
+  max-width: 720px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, .6);
+}
+
+.up-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 30px;
+  margin-top: 30px;
+  align-items: start;
+}
+
+/* the form */
+.up-form {
+  background: var(--panel, rgba(14, 14, 18, .82));
+  border: 1px solid rgba(255, 255, 255, .12);
+  padding: 30px;
+  color: #f2f2f2;
+  backdrop-filter: blur(6px);
+}
+.up-form fieldset {
+  border: 0;
+  margin: 0 0 24px;
+  padding: 0;
+}
+.up-form legend {
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #9a9a9a;
+  margin-bottom: 10px;
+}
+.up-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 8px;
+}
+.up-choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, .15);
+  background: rgba(255, 255, 255, .03);
+  cursor: pointer;
+  transition: border-color .2s, background .2s;
+}
+.up-choice:hover { border-color: rgba(255, 255, 255, .45); }
+.up-choice:has(input:checked) {
+  border-color: var(--green);
+  background: rgba(198, 255, 0, .08);
+}
+.up-choice input { accent-color: var(--green); width: 16px; height: 16px; margin: 0; }
+.up-name  { flex: 1; font-size: 14px; }
+.up-price { font-family: 'Space Mono', monospace; font-size: 12px; color: var(--green); }
+
+.up-form label:not(.up-choice) {
+  display: block;
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  letter-spacing: .08em;
+  color: #fff;
+  margin-bottom: 14px;
+}
+.up-form input[type="text"],
+.up-form input[type="email"],
+.up-form textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 6px;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, .05);
+  border: 1px solid rgba(255, 255, 255, .2);
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+}
+.up-form input:focus,
+.up-form textarea:focus { outline: none; border-color: var(--green); }
+.up-form .field-error { border-color: #ff6b6b !important; }
+.up-form .form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+#upMsg {
+  margin: 0;
+  color: #ff6b6b;
+  font-size: 14px;
+}
+
+/* the estimate box */
+.up-summary {
+  position: sticky;
+  top: 90px;
+  background: rgba(10, 10, 10, .9);
+  border: 1px solid rgba(255, 255, 255, .12);
+  padding: 30px;
+  color: #fff;
+}
+.up-summary .label { color: #9a9a9a; }
+#upTotal {
+  display: block;
+  font-family: 'Space Mono', monospace;
+  font-size: 44px;
+  color: var(--green);
+  margin: 6px 0 16px;
+}
+#upList {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+}
+#upList li,
+.up-done li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, .1);
+  font-size: 14px;
+}
+#upList .up-empty { color: #8a8a8a; justify-content: flex-start; }
+.up-small { font-size: 12px; color: #9a9a9a; margin: 0 0 16px; }
+.up-summary .btn { width: 100%; }
+
+/* confirmation and saved requests */
+.up-done {
+  margin-top: 30px;
+  padding: 30px;
+  background: rgba(198, 255, 0, .06);
+  border: 1px solid var(--green);
+  color: #f2f2f2;
+}
+.up-done .label { color: var(--green); }
+.up-done h3 { color: #fff; margin: 6px 0 12px; }
+.up-done ul { list-style: none; padding: 0; margin: 16px 0; }
+.up-done-total { font-size: 18px; }
+.up-done-total strong { color: var(--green); }
+
+.up-history { margin-top: 40px; }
+.up-history h3 {
+  color: #fff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, .6);
+}
+.up-request {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 18px;
+  margin-bottom: 8px;
+  background: rgba(14, 14, 18, .82);
+  border: 1px solid rgba(255, 255, 255, .12);
+  color: #f2f2f2;
+}
+.up-request small { color: #9a9a9a; }
+.up-request span { font-family: 'Space Mono', monospace; color: var(--green); }
+.up-history .btn { margin-top: 10px; }
+
+/* phones and tablets: estimate box goes under the form */
+@media (max-width: 900px) {
+  .up-grid { grid-template-columns: 1fr; }
+  .up-summary { position: static; }
+  .up-form .form-row { grid-template-columns: 1fr; }
+}
+
+/* upgrade options: normal, readable text (not the small form-label style) */
+.up-form .up-choice {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 15px;
+  letter-spacing: normal;
+  text-transform: none;
+  color: #f2f2f2;
+  margin: 0;
+}
+.up-form .up-choice .up-name { color: #f2f2f2; }
