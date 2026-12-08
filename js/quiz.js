@@ -87,10 +87,10 @@ var quizQuestions = [
     {   // 9
         question: "What is your budget?",
         answers: [
-            { text: "Under £800",       points: { office: 1 },             budget: 1 },
-            { text: "£800 – £1,500",    points: {},                        budget: 2 },
-            { text: "£1,500 – £2,500",  points: { gaming: 1, creator: 1 }, budget: 3 },
-            { text: "£2,500 or more",   points: { gaming: 1, creator: 1 }, budget: 4 }
+            { text: "Under £1,200",      points: { office: 1 },             budget: 1 },
+            { text: "£1,200 – £2,000",  points: {},                        budget: 2 },
+            { text: "£2,000 – £3,500",  points: { gaming: 1, creator: 1 }, budget: 3 },
+            { text: "£3,500 or more",   points: { gaming: 1, creator: 1 }, budget: 4 }
         ]
     },
     {   // 10
@@ -103,7 +103,7 @@ var quizQuestions = [
 ];
 
 // The budget ranges, shown in the result
-var budgetNames = { 1: "Under £800", 2: "£800 – £1,500", 3: "£1,500 – £2,500", 4: "£2,500 or more" };
+var budgetNames = { 1: "Under £1,200", 2: "£1,200 – £2,000", 3: "£2,000 – £3,500", 4: "£3,500 or more" };
 
 // =====================================================
 //  SUGGESTED BUILDS  (UK prices, December 2026)
@@ -114,55 +114,55 @@ var budgetNames = { 1: "Under £800", 2: "£800 – £1,500", 3: "£1,500 – £
 // =====================================================
 var builds = {
     gaming: {
-        1: { price: 750,   screen: 1,
-             cpu: "AMD Ryzen 5 5600 (6 cores)",           gpu: "RTX 5050 8GB – 1080p gaming",
+        1: { price: 1150,  screen: 1,
+             cpu: "AMD Ryzen 5 5500 (6 cores)",           gpu: "RTX 5050 8GB – 1080p gaming",
              ram: "16GB DDR4",                             storage: "1TB NVMe SSD",
              cooling: "Tower air cooler",                  psu: "650W 80+ Bronze" },
-        2: { price: 1300, screen: 1,
-             cpu: "AMD Ryzen 5 7600X (6 cores)",          gpu: "RTX 5060 Ti 8GB – high-fps 1080p",
+        2: { price: 1850, screen: 2,
+             cpu: "AMD Ryzen 5 7600X (6 cores)",          gpu: "RTX 5060 Ti 16GB – high-fps 1080p and 1440p",
              ram: "16GB DDR5-6000",                        storage: "1TB NVMe SSD",
              cooling: "Tower air cooler",                  psu: "750W 80+ Gold" },
-        3: { price: 2200, screen: 2,
+        3: { price: 3100, screen: 2,
              cpu: "AMD Ryzen 7 7700X (8 cores)",          gpu: "RTX 5070 Ti 16GB – the 1440p sweet spot",
              ram: "32GB DDR5-6000",                        storage: "2TB NVMe SSD",
              cooling: "240mm liquid cooler",               psu: "850W 80+ Gold" },
-        4: { price: 3300, screen: 3,
+        4: { price: 3750, screen: 3,
              cpu: "AMD Ryzen 7 9800X3D (best for gaming)", gpu: "RTX 5080 16GB – built for 4K",
              ram: "32GB DDR5-6000",                        storage: "2TB NVMe SSD",
              cooling: "360mm liquid cooler",               psu: "1000W 80+ Gold" }
     },
     creator: {
-        1: { price: 780,   screen: 1,
+        1: { price: 1200,  screen: 1,
              cpu: "AMD Ryzen 5 5600 (6 cores)",           gpu: "RTX 5050 8GB – light editing",
              ram: "16GB DDR4",                             storage: "1TB NVMe SSD",
              cooling: "Tower air cooler",                  psu: "650W 80+ Bronze" },
-        2: { price: 1450, screen: 2,
+        2: { price: 1900, screen: 2,
              cpu: "AMD Ryzen 7 7700 (8 cores)",           gpu: "RTX 5060 8GB – smooth 1080p and 1440p editing",
-             ram: "32GB DDR5-5600",                        storage: "2TB NVMe SSD",
+             ram: "32GB DDR5-5600",                        storage: "1TB NVMe SSD",
              cooling: "Tower air cooler",                  psu: "750W 80+ Gold" },
-        3: { price: 2400, screen: 2,
+        3: { price: 2650, screen: 2,
              cpu: "AMD Ryzen 9 9900X (12 cores)",         gpu: "RTX 5070 12GB – fast renders",
              ram: "32GB DDR5-6000",                        storage: "2TB NVMe SSD",
              cooling: "240mm liquid cooler",               psu: "850W 80+ Gold" },
-        4: { price: 3800, screen: 3,
+        4: { price: 4600, screen: 3,
              cpu: "AMD Ryzen 9 9950X (16 cores)",         gpu: "RTX 5080 16GB – 4K timelines and 3D",
              ram: "64GB DDR5-6000",                        storage: "4TB NVMe SSD",
              cooling: "360mm liquid cooler",               psu: "1000W 80+ Gold" }
     },
     office: {
-        1: { price: 550,   screen: 2,
+        1: { price: 1000,  screen: 2,
              cpu: "AMD Ryzen 5 8600G (6 cores)",          gpu: "Built-in Radeon 760M – no extra card needed",
              ram: "16GB DDR5-5600",                        storage: "512GB NVMe SSD",
              cooling: "Quiet stock cooler",                psu: "550W 80+ Bronze" },
-        2: { price: 900,   screen: 3,
+        2: { price: 1350,  screen: 3,
              cpu: "Intel Core Ultra 5 245 (14 cores)",    gpu: "Built-in Intel graphics – runs 4K screens",
              ram: "32GB DDR5-5600",                        storage: "1TB NVMe SSD",
              cooling: "Quiet tower air cooler",            psu: "550W 80+ Gold" },
-        3: { price: 1600, screen: 3,
+        3: { price: 2100, screen: 3,
              cpu: "Intel Core Ultra 7 265 (20 cores)",    gpu: "RTX 5050 8GB – extra screens and light 3D",
              ram: "32GB DDR5-5600",                        storage: "2TB NVMe SSD",
              cooling: "Quiet tower air cooler",            psu: "650W 80+ Gold" },
-        4: { price: 2600, screen: 3,
+        4: { price: 3150, screen: 3,
              cpu: "Intel Core Ultra 9 285 (24 cores)",    gpu: "RTX 5060 8GB – multi-screen setups",
              ram: "64GB DDR5-5600",                        storage: "4TB NVMe SSD",
              cooling: "240mm liquid cooler – very quiet",  psu: "750W 80+ Gold" }
@@ -170,15 +170,15 @@ var builds = {
 };
 
 // The most each budget can spend (used to check extras still fit)
-var budgetMax = { 1: 800, 2: 1500, 3: 2500, 4: 99999 };
+var budgetMax = { 1: 1200, 2: 2000, 3: 3500, 4: 99999 };
 
 // Roughly what each extra adds to the price (December 2026)
 var extraCost = {
-    storageStep: 110,   // each size up: 1TB -> 2TB -> 4TB
-    liquid240:   70,    // 240mm liquid cooler instead of an air cooler
-    liquid360:   110,   // 360mm liquid cooler instead of an air cooler
-    fullTower:   60,    // full tower instead of a mid tower
-    fancyLook:   60     // full RGB fans or all-white parts
+    storageStep: 170,   // each size up: 1TB -> 2TB -> 4TB
+    liquid240:   60,    // 240mm liquid cooler instead of an air cooler
+    liquid360:   80,    // 360mm liquid cooler instead of an air cooler
+    fullTower:   70,    // full tower instead of a mid tower
+    fancyLook:   70     // full RGB fans or all-white parts
 };
 
 // Storage sizes, smallest to biggest
